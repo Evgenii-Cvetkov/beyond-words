@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Превью для заказчика: не индексировать. На боевом сайте эту строку удалить -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>Beyond Words - онлайн-школа английского для взрослых</title>
+<meta name="description" content="Английский для тех, кто больше не хочет начинать сначала. Самостоятельный курс Beginner-Elementary с куратором и живые группы A2, B1, B2 в Zoom.">
+<meta property="og:title" content="Beyond Words - английский для взрослых">
+<meta property="og:description" content="Самостоятельный курс с куратором и живые группы до 8 человек. Для тех, кто больше не хочет начинать сначала.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Прототип: в продакшене шрифты самохостим (font-display: swap) -->
+<link rel="icon" href="assets/logo-gradient.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Kalnia-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+  /*
+    Вариант 4: структура v3 в фирменном стиле Beyond Words (Brand/brand id.pdf, logos purple.pdf).
+    Шрифт бренда Kalnia SemiBold. В Kalnia нет кириллицы, поэтому русские буквы
+    автоматически берутся из Yeseva One (близкий по характеру широкий контрастный шрифт).
+    Цвета сняты с логотипа: слива, розовое «облачко», горячий розовый, лаванда, плюс жёлтый фон из аватарки бренда.
+    Радиусы: всё интерактивное = pill, контейнеры = 20px, мелкие плашки = 12px.
+  */
+  @font-face {
+    font-family: "Kalnia";
+    src: url("assets/fonts/Kalnia-Variable.ttf") format("truetype");
+    font-weight: 100 700; font-stretch: 100% 125%; font-display: swap;
+  }
+  :root {
+    --bg: #fdf4f8;
+    --surface: #fffbfd;
+    --surface-2: #f7e3ee;
+    --ink: #432365;          /* слива: текст логотипа */
+    --muted: #6d5a7c;
+    --line: rgba(67, 35, 101, .14);
+    --pink: #e94f9b;         /* горячий розовый: акценты */
+    --bubble: #eca1c6;       /* розовое «облачко» логотипа: маркер и плашки под тёмным текстом */
+    --lavender: #8979b8;     /* кольцо логотипа */
+    --yellow: #fff06d;       /* жёлтый бренда (фон аватарки в Telegram): маркер, плашки, полоса акции */
+    --on-accent: #432365;
+    --premium-bg: #442049;   /* тёмная слива из логотипа на тёмном фоне */
+    --premium-ink: #fbeef5;
+    --premium-muted: #d2bdd8;
+    --premium-line: rgba(251, 238, 245, .16);
+    --shadow: 0 40px 80px -40px rgba(105, 40, 120, .35), 0 2px 6px rgba(90, 35, 100, .07);
+
+    --display: "Kalnia", "Yeseva One", Georgia, serif;
+    --body: "Onest", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --gutter: clamp(16px, 3vw, 40px);
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .section { padding-block: clamp(72px, 9vw, 128px); }
+  h2 {
+    margin: 0 0 20px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(32px, 3.6vw, 52px);
+    line-height: 1.12;
+    letter-spacing: -.005em; word-spacing: -.06em;
+    font-synthesis: none;
+    text-wrap: balance;
+  }
+  h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(26px, 2.4vw, 34px);
+    line-height: 1.15;
+    letter-spacing: 0; word-spacing: -.05em;
+    font-synthesis: none;
+  }
+  .intro { margin: 0; max-width: 56ch; font-size: 19px; color: var(--muted); }
+  /* Жёлтый маркер под ключевым словом заголовка */
+  .hl {
+    background-image: linear-gradient(var(--yellow), var(--yellow));
+    background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 58%;
+    color: var(--on-accent); padding: 0 .1em; margin: 0 -.02em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .mark {
+    background: linear-gradient(transparent 12%, var(--yellow) 12%, var(--yellow) 92%, transparent 92%);
+    color: var(--on-accent);
+    padding: 0 .15em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+
+  /* Кнопки */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    height: 56px; padding: 0 26px; border-radius: 999px;
+    font-family: var(--body); font-size: 17px; font-weight: 600;
+    text-decoration: none; white-space: nowrap; cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform .25s var(--ease), background-color .2s, border-color .2s, color .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-pink { background: var(--bubble); color: var(--on-accent); }
+  .btn .price {
+    display: inline-flex; align-items: center;
+    height: 40px; padding: 0 16px; margin-right: -18px; border-radius: 999px;
+    background: var(--yellow); color: var(--on-accent);
+  }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Промо-полоса */
+  .promo { display: block; background: var(--yellow); color: var(--on-accent); text-decoration: none; font-size: 15px; line-height: 1.3; }
+  .promo .wrap { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding-block: 8px; text-align: center; }
+  .promo b { font-weight: 700; }
+  .promo i { font-size: 16px; transition: transform .3s var(--ease); }
+  .promo:hover i { transform: translateX(3px); }
+
+  /* Навигация */
+  .nav .wrap { height: 80px; display: flex; align-items: center; gap: 32px; }
+  .logo { display: block; flex: none; line-height: 0; }
+  .logo img { height: 60px; width: auto; }
+  .nav nav { margin-right: auto; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0 0 0 16px; padding: 0; }
+  .nav ul a { white-space: nowrap; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--muted); transition: color .2s; }
+  .nav ul a:hover { color: var(--ink); }
+  .tg {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px;
+    border: 1.5px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none;
+    transition: border-color .2s, transform .2s var(--ease);
+  }
+  .tg i { font-size: 20px; }
+  .tg:hover { border-color: var(--ink); }
+  .tg:active { transform: scale(.98); }
+  .burger {
+    display: none; width: 40px; height: 40px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: none; color: var(--ink); font-size: 20px; cursor: pointer; align-items: center; justify-content: center;
+  }
+  .menu-panel { display: none; }
+
+  /* Хиро */
+  .hero { min-height: calc(100dvh - 120px); align-content: center; padding-block: 40px 64px; }
+  h1 {
+    grid-column: 1 / -1; margin: 0 0 48px;
+    font-family: var(--display); font-weight: 600; font-size: clamp(34px, 4.4vw, 62px);
+    line-height: 1.1; letter-spacing: -.005em; word-spacing: -.06em; font-synthesis: none;
+  }
+  h1 .line { display: block; }
+  h1 em { font-style: normal; } /* «сначала» с жёлтым маркером, как ключевые слова в заголовках разделов */
+  .lead { grid-column: 1 / span 6; align-self: start; }
+  .lead p { margin: 0 0 32px; max-width: 44ch; font-size: 19px; color: var(--muted); }
+  .hero .btn-primary { padding-right: 8px; }
+  .hero .btn .price { margin-right: 0; }
+
+  /* Фото + сигнатура: тетрадь попыток лежит поверх фото */
+  .hero-visual { grid-column: 7 / -1; align-self: start; position: relative; padding: 0 0 48px 96px; margin-top: -8px; }
+  .hero-photo {
+    width: 100%; height: clamp(300px, 46vh, 430px); object-fit: cover; object-position: 60% 40%;
+    border-radius: 20px; background: var(--surface-2);
+  }
+  .attempts {
+    position: absolute; left: 0; bottom: 0; width: min(400px, 72%); margin: 0;
+    background: var(--surface); border-radius: 20px; padding: 20px 24px 22px;
+    filter: drop-shadow(0 24px 32px rgba(105, 40, 120, .22)) drop-shadow(0 2px 4px rgba(90, 35, 100, .08));
+    transform: rotate(-1.5deg);
+  }
+  .hero-visual .unit { font-size: 17px; }
+  .hero-visual .when { font-size: 12px; }
+  .hero-visual .attempts li { padding: 8px 0; }
+  .hero-visual .attempts figcaption { margin-bottom: 8px; font-size: 12px; }
+  .attempts figcaption { margin: 0 0 16px; font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--muted); }
+  .attempts ol { list-style: none; margin: 0; padding: 0; }
+  .attempts li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .attempts li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .unit {
+    position: relative; justify-self: start; white-space: nowrap;
+    font-family: var(--display); font-weight: 500; font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -.02em;
+  }
+  .when { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .struck .unit { color: var(--muted); }
+  .struck .unit::after {
+    content: ""; position: absolute; left: -4px; right: -4px; top: 54%;
+    height: 1.5px; border-radius: 1px; background: var(--pink); transform-origin: left center;
+  }
+  .now .unit { isolation: isolate; color: var(--on-accent); font-weight: 600; padding: 0 6px; margin-left: -6px; }
+  .now .unit::before {
+    content: ""; position: absolute; inset: 2px 0 0; z-index: -1;
+    background: var(--yellow); border-radius: 4px; transform-origin: left center;
+  }
+  .now .when { color: var(--ink); font-weight: 500; }
+
+  /* Почему в этот раз получится */
+  /*
+    Закреплённая композиция. JS (layoutMethod) измеряет высоту шапки (--mhead) и подставляет
+    нижние отступы (--head-mb, --usual-mb), чтобы шапка, «Как обычно» и стопка уходили вверх
+    одновременно: sticky отпускает элемент, когда край контейнера доходит до низа его margin-box.
+  */
+  .method-stage { --pin: 32px; --head: 44px; }
+  .method-head {
+    position: sticky; top: var(--pin); padding-bottom: 40px;
+    margin-bottom: var(--head-mb, 0px); background: var(--bg);
+  }
+  .method-stage > .compare { margin-top: calc(-1 * var(--head-mb, 0px)); }
+  .method h2 { margin-bottom: 16px; }
+  .method .intro { max-width: 70ch; }
+  .compare { align-items: start; row-gap: 40px; }
+  .compare h3 { font-size: 20px; letter-spacing: -.01em; margin-bottom: 8px; }
+  .compare ul { list-style: none; margin: 0; padding: 0; }
+  .compare li { padding: 20px 0; border-top: 1px solid var(--line); }
+  .usual {
+    grid-column: 1 / span 5; position: sticky; top: calc(var(--pin) + var(--mhead, 0px));
+    margin-bottom: var(--usual-mb, 0px);
+  }
+  .usual h3 { color: var(--muted); }
+  .usual li { color: var(--muted); }
+  .usual li s { text-decoration-color: var(--pink); text-decoration-thickness: 1px; text-decoration-skip-ink: none; color: var(--ink); }
+
+  /*
+    Стопка «Как у нас»: карточки sticky, каждая следующая встаёт ниже предыдущей
+    ровно на высоту полоски. Полоски = горизонтальные срезы одного флага (2:1, 4 среза),
+    поэтому, когда вся стопка легла, сверху виден целый флаг.
+    cqw = проценты ширины стопки, чтобы срезы совпадали на любой ширине.
+  */
+  /* Подзаголовок «Как у нас» закреплён под шапкой, стопка карточек встаёт сразу под ним */
+  .ours { grid-column: 7 / -1; }
+  .compare .ours > h3 {
+    position: sticky; top: calc(var(--pin) + var(--mhead, 0px)); margin: 0;
+    line-height: 30px; padding-bottom: 14px; /* итого ровно --head */
+  }
+  .flag-stack {
+    container-type: inline-size; list-style: none; margin: 0; padding: 0; --hold: 32vh;
+    --top: calc(var(--pin) + var(--mhead, 0px) + var(--head)); --strip: 12.5cqw;
+    /* шапка + флаг (половина ширины) + последняя карточка должны влезть в экран */
+    max-width: calc((100svh - var(--top) - 250px) * 2); margin-inline: auto;
+  }
+  .compare .flag-card {
+    padding: 0; border-top: 0;
+    position: sticky; top: calc(var(--top) + var(--i) * var(--strip));
+    margin-bottom: 28px; background: var(--surface); border-radius: 0 0 20px 20px; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .flag-card:first-child { border-radius: 20px; }
+  .compare .flag-card:last-of-type { margin-bottom: 0; } /* стопка и подзаголовок уходят вверх одновременно */
+  /* распорка внутри стопки: собранный флаг держится на экране, пока её прокручивают
+     (sticky считает место по содержимому, нижний padding не помогает) */
+  .flag-stack::after { content: ""; display: block; height: var(--hold); }
+  /* +2px: полоска чуть длиннее шага, её край прячется под следующей карточкой, и на стыках нет щелей */
+  .flag-card .strip {
+    height: calc(var(--strip) + 2px); margin-bottom: -2px;
+    background: url("assets/flag-uk-brand.svg") no-repeat 0 calc(var(--i) * var(--strip) * -1) / 100cqw 50cqw;
+  }
+  .flag-card .body { display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; padding: 26px 32px 30px; }
+  .flag-card .body i { grid-row: span 2; font-size: 26px; color: var(--pink); margin-top: 2px; }
+  .flag-card h4 {
+    margin: 0 0 6px; font-family: var(--display); font-weight: 600; font-synthesis: none;
+    font-size: 22px; line-height: 1.2; word-spacing: -.05em;
+  }
+  .flag-card p { margin: 0; color: var(--muted); }
+
+  /* Два формата */
+  /*
+    Две карточки одинаковой ширины. Через subgrid части карточек (фото, заголовок, цифры,
+    список, цены, кнопки) стоят на одних и тех же строках, поэтому совпадают по высоте.
+  */
+  .products { align-items: stretch; row-gap: 0; margin-top: 48px; }
+  .product { border-radius: 20px; padding: 40px; display: flex; flex-direction: column; }
+  @supports (grid-template-rows: subgrid) {
+    .product { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; }
+    .product .tiers { margin-top: 0; }
+  }
+  .product-photo {
+    display: block; width: calc(100% + 80px); height: auto; max-width: none; margin: -40px -40px 32px;
+    aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px 20px 0 0; background: var(--surface-2);
+  }
+  .product .tag { font-family: var(--mono); font-size: 13px; margin: 0 0 16px; }
+  .product .sub { margin: 16px 0 0; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 40px; margin: 32px 0; padding: 0; list-style: none; }
+  .facts b {
+    display: block; font-family: var(--display); font-weight: 600; font-size: clamp(34px, 3vw, 44px);
+    line-height: 1; letter-spacing: -.03em; font-synthesis: none;
+  }
+  .facts span { font-size: 15px; }
+  .incl { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 10px; }
+  .incl li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; }
+  .incl i { font-size: 20px; margin-top: 2px; }
+  .tiers { margin: auto 0 28px; display: grid; gap: 0; align-content: start; }
+  .tier { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .tier span { font-size: 16px; }
+  .tier b { font-family: var(--display); font-weight: 600; font-size: 26px; letter-spacing: -.02em; white-space: nowrap; }
+
+  .course { grid-column: 1 / span 6; background: var(--surface); box-shadow: var(--shadow); }
+  .course .tag, .course .sub, .course .facts span, .course .tier span { color: var(--muted); }
+  .course .incl i { color: var(--pink); }
+
+  .groups {
+    grid-column: 7 / -1; background: var(--premium-bg); color: var(--premium-ink);
+    position: relative; overflow: hidden; isolation: isolate;
+  }
+  .groups::before {
+    content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; right: -180px; top: -220px;
+    background: radial-gradient(closest-side, rgba(233, 79, 155, .30), rgba(137, 121, 184, .12) 60%, transparent);
+  }
+  .groups .tag, .groups .sub, .groups .facts span, .groups .tier span, .groups .note { color: var(--premium-muted); }
+  .groups .incl i { color: var(--pink); }
+  .groups .tier { border-color: var(--premium-line); }
+  .groups .tier b small { font-size: 16px; font-weight: 500; color: var(--premium-muted); letter-spacing: 0; }
+  .groups .note { margin: 4px 0 0; font-size: 15px; }
+  .groups .btn-ghost { color: var(--premium-ink); border-color: var(--premium-line); }
+  .groups .btn-ghost:hover { border-color: var(--premium-ink); }
+  .groups :focus-visible { outline-color: var(--yellow); }
+
+  /* Тест уровня */
+  .level { text-align: center; }
+  .level h2, .level .intro { margin-inline: auto; }
+  .level .intro { margin-bottom: 48px; }
+  .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; text-align: left; border: 0; padding: 0; }
+  .opt { position: relative; display: block; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .opt span {
+    display: grid; grid-template-columns: 28px 1fr; gap: 12px; height: 100%;
+    padding: 24px; border-radius: 20px; background: var(--surface); border: 1.5px solid var(--line);
+    font-size: 18px; line-height: 1.4; transition: border-color .2s, transform .25s var(--ease);
+  }
+  .opt span::before {
+    content: ""; width: 22px; height: 22px; margin-top: 2px; border-radius: 999px;
+    border: 1.5px solid var(--muted); transition: border-width .2s, border-color .2s;
+  }
+  .opt:hover span { border-color: var(--muted); }
+  .opt input:checked + span { border-color: var(--pink); }
+  .opt input:checked + span::before { border: 7px solid var(--pink); }
+  .opt input:focus-visible + span { outline: 3px solid var(--pink); outline-offset: 3px; }
+  .result {
+    max-width: 980px; margin: 24px auto 0; padding: 32px 40px; border-radius: 20px; text-align: left;
+    background: var(--yellow); color: var(--on-accent);
+    display: grid; grid-template-columns: 1fr auto; gap: 16px 40px; align-items: center;
+  }
+  .result[hidden] { display: none; }
+  .result p { margin: 0; }
+  .result .lvl { font-family: var(--mono); font-size: 14px; margin-bottom: 8px; }
+  .result h3 { margin-bottom: 8px; }
+  .result .btn-primary { background: var(--on-accent); color: #fffbfd; }
+  .result :focus-visible { outline-color: var(--on-accent); }
+
+  /* Отзывы */
+  .reviews h2 { margin-bottom: 56px; }
+  .quote { margin: 0 0 64px; }
+  .quote p {
+    max-width: 32ch;
+    margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(28px, 3.2vw, 46px);
+    line-height: 1.15; letter-spacing: -.03em; font-synthesis: none; text-wrap: balance;
+  }
+  .quote footer { margin-top: 24px; font-size: 16px; color: var(--muted); }
+  .quote footer b { color: var(--ink); font-weight: 600; }
+  /* Скриншоты разной ширины и высоты: две колонки, каждый в своих пропорциях */
+  .shots {
+    columns: 2; column-gap: 24px; list-style: none;
+    max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter);
+  }
+  /*
+    Скриншоты сняты с одинаковым шрифтом, но разной ширины. Ширину показываем пропорционально
+    исходной (--w, самый широкий = 1100), поэтому текст во всех отзывах одного размера.
+  */
+  .shots li { break-inside: avoid; margin: 0 0 24px; container-type: inline-size; }
+  .shot {
+    display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 16px;
+    width: min(100%, calc(var(--w) / 1100 * 100cqw));
+  }
+  .shots img {
+    width: 100%; height: auto; border-radius: 16px;
+    background: #cddcb4; box-shadow: var(--shadow);
+    transition: transform .3s var(--ease);
+  }
+  .shot:hover img { transform: translateY(-2px); }
+  /*
+    Россыпь отзывов (только широкие экраны). Сцена 3:2 = контейнер, поэтому cqw/cqh = проценты сцены.
+    Конечное положение карточки: центр в (--x, --y) с наклоном --r. Старт: в центре сцены за цитатой.
+    Анимация привязана к прокрутке (view-timeline); где её нет, разлёт один раз при появлении блока.
+  */
+  @media (min-width: 1081px) {
+    .review-stage { position: relative; aspect-ratio: 3 / 2; container-type: size; display: grid; place-items: center; }
+    .review-stage .quote { position: relative; z-index: 2; width: min(600px, 46%); margin: 0; text-align: center; }
+    .review-stage .quote p { max-width: none; font-size: clamp(28px, 2.6vw, 40px); }
+    .review-stage .shots { position: absolute; inset: 0; columns: auto; margin: 0; padding: 0; max-width: none; }
+    .review-stage .shots li {
+      position: absolute; margin: 0; container-type: normal;
+      left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
+      width: calc(var(--w) / 1100 * 34cqw);
+      transform: translate(-50%, -50%) rotate(calc(var(--r) * 1deg));
+    }
+    .review-stage .shots li:hover { z-index: 3; }
+    .review-stage .shot { width: 100%; }
+  }
+  @keyframes burst {
+    from { opacity: 0; transform: translate(-50%, -50%) translate(calc((50 - var(--x)) * 1cqw), calc((50 - var(--y)) * 1cqh)) rotate(0deg) scale(.45); }
+    35%  { opacity: 1; }
+    to   { opacity: 1; transform: translate(-50%, -50%) rotate(calc(var(--r) * 1deg)) scale(1); }
+  }
+  @media (min-width: 1081px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .review-stage { view-timeline: --reviews block; }
+      .review-stage .shots li {
+        animation: burst linear both; animation-timeline: --reviews;
+        animation-range: entry 15% cover 50%;
+      }
+    }
+    @supports not (animation-timeline: view()) {
+      .js .review-stage .shots li {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(calc((50 - var(--x)) * 1cqw), calc((50 - var(--y)) * 1cqh)) scale(.45);
+        transition: transform 1.2s var(--ease) calc(var(--i) * 70ms), opacity .5s ease calc(var(--i) * 70ms);
+      }
+      .js .review-stage.in .shots li { opacity: 1; transform: translate(-50%, -50%) rotate(calc(var(--r) * 1deg)); }
+    }
+  }
+  .lightbox { border: 0; padding: 0; background: none; max-width: 96vw; max-height: 92vh; }
+  .lightbox::backdrop { background: rgba(30, 15, 40, .72); }
+  .lightbox img { display: block; max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 16px; }
+  .lightbox button { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #fffbfd; color: #432365; font-size: 22px; cursor: pointer; display: grid; place-items: center; }
+
+  /* Кто мы */
+  .team .grid { align-items: start; }
+  .team-intro { grid-column: 1 / span 4; position: sticky; top: 32px; }
+  .team-intro .intro { font-size: 18px; }
+  .people { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .person:nth-child(even) { margin-top: 96px; }
+  .photo {
+    aspect-ratio: 4 / 5; border-radius: 20px; margin-bottom: 20px; position: relative; overflow: hidden;
+    display: grid; place-items: center;
+    font-family: var(--display); font-weight: 700; font-size: 120px; letter-spacing: -.04em; color: var(--on-accent);
+  }
+  .photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .person:nth-child(odd) .photo { background: var(--pink); }
+  .person:nth-child(even) .photo { background: var(--yellow); }
+  .person h3 { font-size: 26px; }
+  .person .role { margin: 4px 0 12px; color: var(--muted); font-size: 15px; font-family: var(--mono); }
+  .person p { margin: 0; color: var(--muted); }
+
+  /* Ещё форматы: бенто */
+  .bento { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: auto auto; gap: 24px; margin-top: 48px; }
+  .cell { border-radius: 20px; padding: 36px 40px; }
+  .clubs { grid-row: span 2; background: var(--yellow); color: var(--on-accent); display: flex; flex-direction: column; }
+  .clubs-sub { margin: 12px 0 0; max-width: 40ch; font-size: 18px; }
+  .clubs .names { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 40px; padding: 0; list-style: none; }
+  .clubs .names li { padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(67, 35, 101, .3); font-weight: 500; }
+  .ladder { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ladder div { background: rgba(255, 255, 255, .55); border-radius: 12px; padding: 18px 20px; }
+  .ladder span { display: block; font-size: 15px; }
+  .ladder b { font-family: var(--display); font-weight: 600; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.02em; white-space: nowrap; }
+  .clubs :focus-visible { outline-color: var(--on-accent); }
+  .side { background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .side h3 { font-size: 26px; }
+  .side p { margin: 0 0 12px; color: var(--muted); }
+  .side a { margin-top: auto; }
+
+  /* FAQ */
+  .faq .grid { align-items: start; }
+  .faq-head { grid-column: 1 / span 4; position: sticky; top: 32px; }
+  .faq-list { grid-column: 6 / -1; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 24px 0; font-family: var(--display); font-weight: 550; font-size: 21px; letter-spacing: -.015em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary i { font-size: 22px; flex: none; transition: transform .3s var(--ease); }
+  details[open] summary i { transform: rotate(45deg); }
+  details p { margin: -8px 0 24px; max-width: 62ch; color: var(--muted); }
+
+  /* Заявка */
+  .apply-box {
+    background: var(--bubble); color: var(--on-accent); border-radius: 20px; color-scheme: light;
+    padding: clamp(32px, 5vw, 72px); align-items: start; row-gap: 40px;
+  }
+  .apply-copy { grid-column: 1 / span 5; }
+  .apply-copy p { margin: 0; font-size: 19px; max-width: 36ch; }
+  .apply-box form, .apply-box .done { grid-column: 7 / -1; }
+  .apply-box :focus-visible { outline-color: var(--on-accent); }
+  .field { display: grid; gap: 8px; margin-bottom: 20px; }
+  .field label { font-weight: 600; font-size: 15px; }
+  .field input, .field select {
+    height: 56px; padding: 0 18px; border-radius: 12px; border: 1.5px solid rgba(67, 35, 101, .28);
+    background: #fffbfd; color: #432365; font: inherit; font-size: 17px; width: 100%;
+  }
+  .field input::placeholder { color: #7a6888; }
+  .field input:focus, .field select:focus { outline: 3px solid var(--on-accent); outline-offset: 1px; }
+  .field .help { font-size: 14px; }
+  .field .err { display: none; font-size: 14px; font-weight: 600; align-items: center; gap: 6px; }
+  .field.invalid input { border: 2px solid var(--on-accent); }
+  .field.invalid .err { display: flex; }
+  .check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-size: 14px; margin-bottom: 28px; }
+  .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: #432365; }
+  .check.invalid { font-weight: 600; }
+  .apply-box .btn-primary { background: var(--on-accent); color: #fffbfd; }
+  .done { background: #fffbfd; color: #432365; border-radius: 20px; padding: 36px; }
+  .done[hidden] { display: none; }
+  .done i { font-size: 36px; color: var(--pink); }
+  .done h3 { margin: 12px 0 8px; }
+  .done p { margin: 0; color: #6d5a7c; }
+
+  /* Футер */
+  .footer { padding-block: 64px 40px; }
+  .footer .grid { row-gap: 32px; align-items: start; }
+  .footer .brand { grid-column: 1 / span 4; }
+  .footer .brand p { margin: 12px 0 0; color: var(--muted); max-width: 30ch; }
+  .footer nav { grid-column: 6 / span 3; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  .footer .contacts { grid-column: 10 / -1; display: grid; gap: 10px; justify-items: start; }
+  .legal {
+    grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 14px; color: var(--muted);
+  }
+
+  /* совсем невысокие экраны: шапку не закрепляем, закреплённой остаётся только стопка */
+  @media (max-height: 640px) {
+    .method-head { position: static; }
+    .method-stage { --mhead: 0px !important; --head-mb: 0px !important; --usual-mb: 0px !important; }
+  }
+
+  /* Фирменные детали */
+  /* Карточка попыток = речевое облачко, как в логотипе: хвостик-«ушко» слева сверху */
+  .attempts::before {
+    content: ""; position: absolute; left: 22px; top: -30px; width: 46px; height: 34px;
+    background: var(--surface); clip-path: polygon(0 0, 100% 100%, 26% 100%);
+  }
+  .logo-lg img { height: 120px; }
+  .result .btn-primary { background: var(--on-accent); color: var(--surface); }
+
+  /* Движение */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { opacity: 0; transform: translateY(18px); animation: rise .9s var(--ease) forwards; animation-delay: var(--d, 0s); }
+    .attempts.rise { transform: translateY(24px) rotate(-1.5deg); animation-name: rise-card; }
+    .struck .unit::after { transform: scaleX(0); animation: strike .45s var(--ease) forwards; animation-delay: calc(1s + var(--i) * .32s); }
+    .now .unit::before { transform: scaleX(0); animation: strike .6s var(--ease) forwards; animation-delay: 2.45s; }
+    .now .unit { animation: ink-on-bubble .01s linear forwards 2.5s; color: var(--ink); }
+
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .result:not([hidden]) { animation: rise .5s var(--ease); }
+    h1 .hl { animation: hl-in .7s var(--ease) .55s both; }
+    .js .reveal .hl, .js .reveal.hl { background-size: 0% 58%; transition: background-size .7s var(--ease) .35s; }
+    .js .reveal.in .hl { background-size: 100% 58%; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes rise-card { to { opacity: 1; transform: rotate(-1.5deg); } }
+  @keyframes hl-in { from { background-size: 0% 58%; } to { background-size: 100% 58%; } }
+  @keyframes strike { to { transform: scaleX(1); } }
+  @keyframes ink-on-bubble { to { color: var(--on-accent); } }
+
+  /* Планшет */
+  /* Пункты меню длинные (меню ~1150px): до 1200px оно прячется в «бургер» */
+  @media (max-width: 1199px) {
+    .nav .wrap { gap: 16px; }
+    .nav nav { display: none; }
+    .nav .tg { margin-left: auto; }
+    .burger { display: inline-flex; }
+    .menu-panel[data-open="true"] { display: block; border-top: 1px solid var(--line); }
+    .nav .menu-panel ul { display: block; height: auto; list-style: none; margin: 0 auto; padding: 8px var(--gutter) 16px; }
+    .menu-panel a { display: block; padding: 12px 0; font-size: 18px; font-weight: 500; text-decoration: none; }
+  }
+  @media (max-width: 1080px) {
+    .shots { columns: 1; max-width: 720px; }
+    .nav ul { gap: 20px; }
+    .hero-visual { padding-left: 32px; }
+    .attempts { width: 90%; }
+    .course, .groups { grid-column: 1 / -1; }
+    .product { display: flex; grid-row: auto; }
+    .products .product + .product { margin-top: 24px; }
+    /* одна колонка: сразу под шапкой стопка, «Как обычно» после неё */
+    .compare { display: flex; flex-direction: column; align-items: stretch; }
+    .ours { order: 1; }
+    .usual { order: 2; position: static; margin: 56px 0 0; }
+    .team-intro, .faq-head { grid-column: 1 / -1; position: static; margin-bottom: 40px; }
+    .people, .faq-list { grid-column: 1 / -1; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .clubs { grid-column: 1 / -1; grid-row: auto; }
+    .apply-copy, .apply-box form, .apply-box .done { grid-column: 1 / -1; }
+    .footer .brand { grid-column: 1 / span 6; }
+    .footer nav { grid-column: 7 / span 3; }
+    .footer .contacts { grid-column: 10 / -1; }
+  }
+  /* Мобильный: одна колонка */
+  @media (max-width: 767px) {
+    body { font-size: 16px; }
+    .grid { display: block; }
+    .nav .wrap { height: 64px; gap: 12px; }
+    .logo img { height: 48px; }
+    .logo-lg img { height: 96px; }
+    .tg { margin-left: auto; padding: 0; width: 40px; justify-content: center; }
+    .tg span { display: none; }
+
+    .promo { font-size: 14px; }
+    .hero { min-height: 0; padding-block: 32px 48px; }
+    h1 { margin-bottom: 20px; font-size: clamp(34px, 9.4vw, 44px); }
+    h1 .line { display: inline; }
+    .lead p, .intro, .apply-copy p { font-size: 17px; }
+    .lead p { margin-bottom: 24px; }
+    .ctas { flex-direction: column; }
+    .btn { width: 100%; font-size: 16px; }
+    .hero .btn-primary { justify-content: space-between; }
+    .hero-visual { margin-top: 40px; padding: 0; }
+    .hero-photo { height: auto; aspect-ratio: 4 / 3; }
+    .attempts { position: relative; width: auto; margin: -56px 12px 0; padding: 20px; transform: rotate(-1deg); }
+    .attempts.rise { transform: translateY(24px) rotate(-1deg); }
+    .attempts li { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
+    .unit { font-size: 17px; }
+    .when { font-size: 12px; }
+
+    .method-stage { --pin: 16px; }
+    .method-stage > .compare { display: flex; } /* сильнее общего .grid { display: block } */
+    .method-head { padding-bottom: 28px; }
+    .flag-stack { --hold: 28vh; }
+    .flag-card .body { padding: 20px; grid-template-columns: 28px 1fr; column-gap: 12px; }
+    .flag-card h4 { font-size: 19px; }
+    .products .product + .product { margin-top: 16px; }
+    .product { padding: 28px 20px; }
+    .product-photo { width: calc(100% + 40px); margin: -28px -20px 24px; }
+    .facts { grid-template-columns: repeat(3, auto); gap: 8px 20px; }
+    .facts span { font-size: 13px; }
+    .tier { flex-direction: column; gap: 2px; }
+    .options { grid-template-columns: 1fr; }
+    .opt span { padding: 20px; font-size: 16px; }
+    .result { grid-template-columns: 1fr; padding: 24px 20px; }
+    .shots { column-gap: 16px; }
+    .shots li { margin-bottom: 16px; }
+    .shots img, .shot { border-radius: 12px; }
+    .people { margin-top: 0; gap: 16px; }
+    .person:nth-child(even) { margin-top: 48px; }
+    .photo { font-size: 72px; }
+    .person h3 { font-size: 22px; }
+    .bento { grid-template-columns: 1fr; gap: 16px; }
+    .cell { padding: 28px 20px; }
+    .ladder { grid-template-columns: 1fr; }
+    .ladder div { display: flex; justify-content: space-between; align-items: baseline; }
+    summary { font-size: 18px; padding: 20px 0; }
+    .apply-box { padding: 28px 20px; }
+    .apply-box form { margin-top: 32px; }
+    .footer nav, .footer .contacts { margin-top: 32px; }
+    .legal { margin-top: 32px; }
+  }
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    @keyframes rise-card { to { opacity: 1; transform: rotate(-1deg); } }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Как понять, какой у меня уровень?", "acceptedAnswer": {"@type": "Answer", "text": "Пройдите быстрый тест на этой странице. Точный уровень преподаватель определит на бесплатном тестировании."}},
+    {"@type": "Question", "name": "Сколько времени нужно заниматься?", "acceptedAnswer": {"@type": "Answer", "text": "В курсе 36 уроков на 3 месяца, это около трёх уроков в неделю в удобное время. Живые группы занимаются 2 раза в неделю по 90 минут."}},
+    {"@type": "Question", "name": "Что делает куратор?", "acceptedAnswer": {"@type": "Answer", "text": "Куратор отвечает на вопросы и помогает не выпасть из ритма. В тарифе «С куратором» он также проверяет задания и даёт комментарии."}},
+    {"@type": "Question", "name": "Сколько длится доступ к курсу?", "acceptedAnswer": {"@type": "Answer", "text": "Доступ к материалам открыт на весь период курса."}},
+    {"@type": "Question", "name": "Как оплатить?", "acceptedAnswer": {"@type": "Answer", "text": "Картой онлайн на сайте. Курс оплачивается один раз, живые группы помесячно."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="promo" href="#course">
+  <span class="wrap">
+    <span>Первые 50 учеников проходят курс Beginner-Elementary за <b>5&nbsp;000&nbsp;₽</b></span>
+    <i class="ph ph-arrow-right" aria-hidden="true"></i>
+  </span>
+</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Beyond Words, на главную"><img src="assets/logo-gradient.svg" width="82" height="60" alt="Beyond Words"></a>
+    <nav aria-label="Основное меню">
+      <ul>
+        <li><a href="#course">Марафон для начинающих</a></li>
+        <li><a href="#groups">Группы для продолжающих</a></li>
+        <li><a href="#team">Кто мы</a></li>
+        <li><a href="#clubs">Разговорные клубы</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+      </ul>
+    </nav>
+    <!-- TODO: реальная ссылка на Telegram школы -->
+    <a class="tg" href="https://t.me/" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+      <i class="ph ph-telegram-logo" aria-hidden="true"></i><span>Telegram</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="menu-panel" id="menu" data-open="false">
+    <ul class="wrap">
+      <li><a href="#course">Марафон для начинающих</a></li>
+      <li><a href="#groups">Группы для продолжающих</a></li>
+      <li><a href="#team">Кто мы</a></li>
+      <li><a href="#clubs">Разговорные клубы</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Хиро -->
+  <section class="hero wrap grid">
+    <h1>
+      <span class="line rise" style="--d:.05s">Английский для тех, кто больше</span>
+      <span class="line rise" style="--d:.15s">не хочет начинать <em class="hl">сначала</em></span>
+    </h1>
+    <div class="lead rise" style="--d:.3s">
+      <p>Система вместо набора правил и формат, который помещается в жизнь взрослого человека. Самостоятельно с куратором или в живой группе.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#course">Я Beginner / Elementary <span class="price">5&nbsp;000&nbsp;₽</span></a>
+        <a class="btn btn-ghost" href="#level-test">Узнать свой уровень</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+    <!-- Фото-заглушки с Unsplash (бесплатная лицензия). Заменить на фото школы -->
+    <img class="hero-photo rise" style="--d:.35s" src="https://images.unsplash.com/photo-1542330952-bffc55e812b2?w=1200&q=75&auto=format&fit=crop" width="1200" height="800" alt="Женщина с чашкой улыбается за ноутбуком" fetchpriority="high">
+    <figure class="attempts rise" style="--d:.55s">
+      <figcaption>Попытки выучить английский</figcaption>
+      <ol>
+        <li class="struck" style="--i:0"><span class="unit">Unit 1. Present Simple</span><span class="when">2016</span></li>
+        <li class="struck" style="--i:1"><span class="unit">Unit 1. Present Simple</span><span class="when">2019</span></li>
+        <li class="struck" style="--i:2"><span class="unit">Unit 1. Present Simple</span><span class="when">после отпуска</span></li>
+        <li class="struck" style="--i:3"><span class="unit">Unit 1. Present Simple</span><span class="when">с понедельника</span></li>
+        <li class="now"><span class="unit">Unit 2. Present Continuous</span><span class="when">в этот раз</span></li>
+      </ol>
+    </figure>
+    </div>
+  </section>
+
+  <!-- 2. Почему в этот раз получится -->
+  <section class="section method" aria-labelledby="method-title">
+    <!-- Вся композиция закреплена: заголовок сверху, под ним две колонки, справа стопка собирает флаг -->
+    <div class="wrap method-stage">
+      <div class="method-head">
+        <h2 id="method-title" class="reveal">Почему в этот раз <span class="hl">получится</span></h2>
+        <p class="intro reveal">Обычно английский бросают не из-за лени. Просто прежний способ учить не рассчитан на взрослого с работой и делами.</p>
+      </div>
+      <div class="grid compare">
+        <div class="usual reveal">
+          <h3>Как обычно</h3>
+          <ul>
+            <li><s>Правило, упражнение, следующее правило.</s> Через месяц первое уже забыто.</li>
+            <li><s>Говорить предлагают потом,</s> когда выучите всю грамматику.</li>
+            <li><s>Пропустили неделю, и курс закончился сам.</s> Через год всё сначала.</li>
+          </ul>
+        </div>
+        <!-- Карточки по мере прокрутки ложатся стопкой, и их верхние полоски собирают британский флаг -->
+        <div class="ours">
+          <h3 class="reveal">Как у нас</h3>
+          <ol class="flag-stack">
+            <li class="flag-card" style="--i:0">
+              <div class="strip" aria-hidden="true"></div>
+              <div class="body"><i class="ph ph-stack" aria-hidden="true"></i><h4>Система знаний</h4><p>Каждая тема опирается на прошлую, и язык складывается в картину, а не в список правил.</p></div>
+            </li>
+            <li class="flag-card" style="--i:1">
+              <div class="strip" aria-hidden="true"></div>
+              <div class="body"><i class="ph ph-chats-circle" aria-hidden="true"></i><h4>Говорите с первого урока</h4><p>Speaking и listening в каждом модуле, а не когда-нибудь потом.</p></div>
+            </li>
+            <li class="flag-card" style="--i:2">
+              <div class="strip" aria-hidden="true"></div>
+              <div class="body"><i class="ph ph-hand-heart" aria-hidden="true"></i><h4>Вас ведут до конца</h4><p>Куратор или преподаватель замечает, если вы выпали, и помогает вернуться в ритм.</p></div>
+            </li>
+            <li class="flag-card" style="--i:3">
+              <div class="strip" aria-hidden="true"></div>
+              <div class="body"><i class="ph ph-clock-afternoon" aria-hidden="true"></i><h4>Формат под вашу жизнь</h4><p>Уроки в своём темпе или живая группа два раза в неделю.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Два формата -->
+  <section class="section" aria-labelledby="formats-title" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="formats-title" class="reveal"><span class="hl">Два формата</span> обучения</h2>
+      <p class="intro reveal">Если вы начинаете почти с нуля, подойдёт курс. Если уже есть база от A2, лучше в живую группу.</p>
+
+      <div class="grid products">
+        <article class="product course reveal" id="course">
+          <img class="product-photo" src="https://images.unsplash.com/photo-1593697820932-7b80b2ec386f?w=1000&q=75&auto=format&fit=crop" width="1000" height="667" loading="lazy" alt="Женщина в наушниках занимается за ноутбуком">
+          <p class="tag">A0, A1, онлайн марафон</p>
+          <h3>Самостоятельно не значит в одиночку</h3>
+          <p class="sub">Уроки проходите в своём темпе, а куратор следит, чтобы вы дошли до конца.</p>
+          <ul class="facts">
+            <li><b>3</b><span>месяца</span></li>
+            <li><b>36</b><span>уроков</span></li>
+            <li><b>+1</b><span>уровень</span></li>
+          </ul>
+          <ul class="incl">
+            <li><i class="ph ph-check" aria-hidden="true"></i>Speaking и listening в каждом модуле</li>
+            <li><i class="ph ph-check" aria-hidden="true"></i>Куратор на связи весь курс</li>
+            <li><i class="ph ph-check" aria-hidden="true"></i>Обратная связь по заданиям в тарифе «С куратором»</li>
+            <li><i class="ph ph-check" aria-hidden="true"></i>Доступ к материалам на весь период</li>
+          </ul>
+          <!-- TODO: уточнить у заказчика цены. Бриф: 7 000 ₽ с ОС куратора / 5 000 ₽ без ОС + «5 000 ₽ для первых 50» -->
+          <div class="tiers">
+            <div class="tier"><span>Самостоятельно</span><b>5&nbsp;000&nbsp;₽</b></div>
+            <div class="tier"><span>С куратором</span><b>7&nbsp;000&nbsp;₽</b></div>
+          </div>
+          <div class="ctas">
+            <a class="btn btn-primary" href="#apply" data-format="course">Купить курс</a>
+            <a class="btn btn-ghost" href="#apply" data-format="course">Получить demo-урок</a>
+          </div>
+        </article>
+
+        <article class="product groups reveal" id="groups" style="--d:.1s">
+          <img class="product-photo" src="https://images.unsplash.com/photo-1612831455359-970e23a1e4e9?w=1400&q=75&auto=format&fit=crop" width="1400" height="933" loading="lazy" alt="Занятие в группе по видеосвязи на экране ноутбука">
+          <p class="tag">A2, B1, B2, онлайн курс в группах с преподавателем</p>
+          <h3>Учиться лично с нами</h3>
+          <p class="sub">Не два звонка в неделю, а живое общение. Преподаватель знает каждого, темы интересны взрослым, практика регулярная.</p>
+          <ul class="facts">
+            <li><b>6-8</b><span>человек в группе</span></li>
+            <li><b>2&times;90</b><span>минут в неделю</span></li>
+            <li><b>3</b><span>месяца</span></li>
+          </ul>
+          <ul class="incl">
+            <li><i class="ph ph-video-camera" aria-hidden="true"></i>Занятия в Zoom</li>
+            <li><i class="ph ph-trophy" aria-hidden="true"></i>Платформа с домашними заданиями и геймификацией</li>
+            <li><i class="ph ph-star" aria-hidden="true"></i>Расширенный тариф: разговорные клубы и больше поддержки</li>
+          </ul>
+          <div class="tiers">
+            <div class="tier"><span>A2 и B1</span><b><small>от</small> 12 тыс. ₽ <small>/ мес</small></b></div>
+            <div class="tier"><span>B2</span><b><small>от</small> 16 тыс. ₽ <small>/ мес</small></b></div>
+            <p class="note">Цена зависит от тарифа. Количество мест ограничено.</p>
+          </div>
+          <div class="ctas">
+            <a class="btn btn-pink" href="#apply" data-format="groups">Оставить заявку</a>
+            <a class="btn btn-ghost" href="#level-test">Узнать свой уровень</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Тест уровня -->
+  <section class="section level" id="level-test" aria-labelledby="level-title" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="level-title" class="reveal">Узнайте свой уровень <span class="hl">за минуту</span></h2>
+      <p class="intro reveal">Выберите то, что больше всего похоже на вас. Это не экзамен, а быстрый ориентир.</p>
+      <fieldset class="options reveal">
+        <legend class="sr-only">Какое описание вам ближе?</legend>
+        <label class="opt"><input type="radio" name="lvl" value="0"><span>Знаю алфавит и пару фраз, но разговор не поддержу</span></label>
+        <label class="opt"><input type="radio" name="lvl" value="1"><span>Могу рассказать о себе простыми фразами и понимаю медленную речь</span></label>
+        <label class="opt"><input type="radio" name="lvl" value="2"><span>Объяснюсь в поездке, но в разговоре долго подбираю слова</span></label>
+        <label class="opt"><input type="radio" name="lvl" value="3"><span>Смотрю сериалы с субтитрами и хочу говорить свободнее</span></label>
+      </fieldset>
+      <div class="result" id="level-result" aria-live="polite" hidden>
+        <div>
+          <p class="lvl"></p>
+          <h3></h3>
+          <p class="txt"></p>
+        </div>
+        <a class="btn btn-primary" href="#course"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Отзывы -->
+  <section class="section reviews" id="reviews" aria-labelledby="reviews-title" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="reviews-title" class="reveal">Отзывы <span class="hl">учеников</span></h2>
+      <!-- Сцена: цитата в центре, при прокрутке скриншоты разлетаются из-за неё россыпью вокруг (от 1081px) -->
+      <div class="review-stage">
+      <!-- Цитата из отзыва Натальи Новиковой (assets/reviews/review-7.jpg) -->
+      <blockquote class="quote reveal">
+        <p>«Часто я бросаю или пропускаю, но с вами, Анна, хотелось быть на каждом занятии.»</p>
+        <footer><b>Наталья Новикова</b>, ученица Beyond Words</footer>
+      </blockquote>
+    <!-- Скриншоты отзывов из Telegram. --x/--y: центр карточки в россыпи (% сцены), --r: наклон -->
+    <ul class="shots" aria-label="Скриншоты отзывов учеников">
+      <li style="--w:1048; --x:18; --y:14; --r:-4; --i:0"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Натальи Новиковой: очень позитивное обучение, с Анной хотелось быть на каждом занятии, почувствовала новую ступеньку в английском"><img src="assets/reviews/review-7.jpg" width="1048" height="362" loading="lazy" alt="Отзыв Натальи Новиковой: очень позитивное обучение, с Анной хотелось быть на каждом занятии, почувствовала новую ступеньку в английском"></button></li>
+      <li style="--w:1046; --x:17; --y:85; --r:3; --i:1"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Наташи Гудым: понравилась подача материала и весёлый преподаватель, после разговорного клуба появился шанс заговорить"><img src="assets/reviews/review-3.jpg" width="1046" height="354" loading="lazy" alt="Отзыв Наташи Гудым: понравилась подача материала и весёлый преподаватель, после разговорного клуба появился шанс заговорить"></button></li>
+      <li style="--w:682; --x:11; --y:50; --r:-3; --i:2"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Маши Бауж: всё очень структурно и здорово, Светин акцент вдохновляет поработать над своим"><img src="assets/reviews/review-1.jpg" width="682" height="272" loading="lazy" alt="Отзыв Маши Бауж: всё очень структурно и здорово, Светин акцент вдохновляет поработать над своим"></button></li>
+      <li style="--w:1040; --x:82; --y:15; --r:3; --i:3"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Маши: Аня мега круто всё объясняет, весело, эмоционально, спасибо за игры и дискуссии"><img src="assets/reviews/review-6.jpg" width="1040" height="314" loading="lazy" alt="Отзыв Маши: Аня мега круто всё объясняет, весело, эмоционально, спасибо за игры и дискуссии"></button></li>
+      <li style="--w:738; --x:50; --y:12; --r:2; --i:4"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв ученицы: занятия проходят интересно и живо, максимум живого общения, полезный канал с доп. ресурсами"><img src="assets/reviews/review-8.jpg" width="738" height="462" loading="lazy" alt="Отзыв ученицы: занятия проходят интересно и живо, максимум живого общения, полезный канал с доп. ресурсами"></button></li>
+      <li style="--w:1046; --x:83; --y:85; --r:-3; --i:5"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Лены Лебедевой о киноклубе: обсуждали фильм и выполняли задания, полтора часа пролетели незаметно"><img src="assets/reviews/review-5.jpg" width="1046" height="380" loading="lazy" alt="Отзыв Лены Лебедевой о киноклубе: обсуждали фильм и выполняли задания, полтора часа пролетели незаметно"></button></li>
+      <li style="--w:624; --x:89; --y:48; --r:4; --i:6"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Инны Пименовой: Света чудесная, позитивная, творческая, всё продумано и чётко выстроено"><img src="assets/reviews/review-2.jpg" width="624" height="244" loading="lazy" alt="Отзыв Инны Пименовой: Света чудесная, позитивная, творческая, всё продумано и чётко выстроено"></button></li>
+      <li style="--w:1094; --x:50; --y:89; --r:-2; --i:7"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Дмитрия Дикого: ценю Аню за то, что не только изучаю английский, но и узнаю много нового и интересного"><img src="assets/reviews/review-4.jpg" width="1094" height="204" loading="lazy" alt="Отзыв Дмитрия Дикого: ценю Аню за то, что не только изучаю английский, но и узнаю много нового и интересного"></button></li>
+    </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Кто мы -->
+  <section class="section team" id="team" aria-labelledby="team-title" style="padding-top:0">
+    <div class="wrap grid">
+      <div class="team-intro reveal">
+        <h2 id="team-title">Кто <span class="hl">мы</span></h2>
+        <!-- TODO: история школы от Ани и Светы -->
+        <p class="intro">Мы сами учили английский по учебникам и знаем, почему его бросают. Поэтому учим иначе: системно, с живой речью и так, чтобы занятия помещались в жизнь.</p>
+      </div>
+      <!-- Новые преподаватели добавляются ещё одной карточкой .person -->
+      <div class="people">
+        <article class="person reveal">
+          <!-- TODO: фото Ани, 4:5 -->
+          <div class="photo"><img src="https://images.unsplash.com/photo-1595085610896-fb31cfd5d4b7?w=800&h=1000&q=75&auto=format&fit=crop&crop=faces" width="800" height="1000" loading="lazy" alt="Аня"></div>
+          <h3>Аня</h3>
+          <p class="role">Преподаватель</p>
+          <p>Опыт, сертификаты и то, почему учит именно так. Два-три предложения от первого лица.</p>
+        </article>
+        <article class="person reveal" style="--d:.1s">
+          <!-- TODO: фото Светы, 4:5 -->
+          <div class="photo"><img src="https://images.unsplash.com/photo-1607569708758-0270aa4651bd?w=800&h=1000&q=75&auto=format&fit=crop&crop=faces" width="800" height="1000" loading="lazy" alt="Света"></div>
+          <h3>Света</h3>
+          <p class="role">Преподаватель</p>
+          <p>Опыт, сертификаты и то, почему учит именно так. Два-три предложения от первого лица.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Ещё форматы -->
+  <section class="section" id="clubs" aria-labelledby="more-title" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="more-title" class="reveal">Ещё <span class="hl">форматы</span></h2>
+      <p class="intro reveal">Для тех, кому нужна дополнительная практика или отдельная цель.</p>
+      <div class="bento">
+        <article class="cell clubs reveal">
+          <h3>Разговорные и тематические клубы</h3>
+          <p class="clubs-sub">Практика речи, разбор трудной грамматики и обсуждение фильмов на английском.</p>
+          <ul class="names">
+            <li>Speaking Club</li>
+            <li>Grammar Club</li>
+            <li>Cinema Club</li>
+          </ul>
+          <div class="ladder">
+            <div><span>1 встреча</span><b>1&nbsp;000&nbsp;₽</b></div>
+            <div><span>4 встречи</span><b>3&nbsp;500&nbsp;₽</b></div>
+            <div><span>8 встреч</span><b>6&nbsp;000&nbsp;₽</b></div>
+          </div>
+        </article>
+        <article class="cell side reveal" style="--d:.1s">
+          <h3>Подготовка к экзаменам</h3>
+          <p>Программу и сроки подберём под экзамен и ваш уровень.</p>
+          <a class="btn btn-ghost" href="#apply" data-format="exam">Оставить заявку</a>
+        </article>
+        <article class="cell side reveal" style="--d:.2s">
+          <h3>Индивидуальные занятия</h3>
+          <p>Один на один с преподавателем, под вашу задачу и график.</p>
+          <a class="btn btn-ghost" href="#apply" data-format="individual">Оставить заявку</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap grid">
+      <div class="faq-head reveal">
+        <h2 id="faq-title">Частые <span class="hl">вопросы</span></h2>
+        <p class="intro">Не нашли ответ? Напишите нам в <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>.</p>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Как понять, какой у меня уровень?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>Пройдите <a href="#level-test">быстрый тест</a> выше. Точный уровень преподаватель определит на бесплатном тестировании.</p>
+        </details>
+        <details>
+          <summary>Сколько времени нужно заниматься?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>В курсе 36 уроков на 3 месяца, это около трёх уроков в неделю в удобное время. Живые группы занимаются 2 раза в неделю по 90 минут.</p>
+        </details>
+        <details>
+          <summary>Что делает куратор?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>Куратор отвечает на вопросы и помогает не выпасть из ритма. В тарифе «С куратором» он также проверяет задания и даёт комментарии.</p>
+        </details>
+        <details>
+          <summary>Сколько длится доступ к курсу?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>Доступ к материалам открыт на весь период курса.</p>
+        </details>
+        <details>
+          <summary>Можно ли вернуть деньги?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <!-- TODO: условия возврата от заказчика -->
+          <p>Условия возврата описаны в договоре оферты. Если что-то пошло не так, напишите нам, и мы разберёмся.</p>
+        </details>
+        <details>
+          <summary>Как оплатить?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>Картой онлайн на сайте. Курс оплачивается один раз, живые группы помесячно.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Заявка -->
+  <section class="section" id="apply" aria-labelledby="apply-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="apply-box grid reveal">
+        <div class="apply-copy">
+          <h2 id="apply-title">Запишитесь на <span class="hl">бесплатное тестирование</span></h2>
+          <p>Оставьте контакты. Мы напишем, поможем выбрать формат и договоримся о времени.</p>
+        </div>
+        <!-- TODO: отправка на email + Telegram-бот (серверная функция) -->
+        <form id="apply-form" novalidate>
+          <div class="field">
+            <label for="f-name">Как вас зовут</label>
+            <input id="f-name" name="name" autocomplete="given-name" required aria-describedby="f-name-err">
+            <span class="err" id="f-name-err"><i class="ph ph-warning-circle" aria-hidden="true"></i>Напишите имя, чтобы мы знали, как к вам обращаться</span>
+          </div>
+          <div class="field">
+            <label for="f-contact">Telegram или телефон</label>
+            <input id="f-contact" name="contact" autocomplete="tel" placeholder="@username или +7" required aria-describedby="f-contact-help f-contact-err">
+            <span class="help" id="f-contact-help">Ответим туда, где вам удобнее</span>
+            <span class="err" id="f-contact-err"><i class="ph ph-warning-circle" aria-hidden="true"></i>Укажите Telegram или телефон, иначе мы не сможем ответить</span>
+          </div>
+          <div class="field">
+            <label for="f-format">Что вам интересно</label>
+            <select id="f-format" name="format">
+              <option value="unknown">Пока не знаю, помогите выбрать</option>
+              <option value="course">Марафон для начинающих</option>
+              <option value="groups">Группы для продолжающих (A2, B1, B2)</option>
+              <option value="clubs">Разговорные клубы</option>
+              <option value="exam">Подготовка к экзамену</option>
+              <option value="individual">Индивидуальные занятия</option>
+            </select>
+          </div>
+          <label class="check" id="f-consent-wrap">
+            <input type="checkbox" id="f-consent" name="consent" required>
+            <span>Соглашаюсь на обработку персональных данных по <a href="#privacy">политике конфиденциальности</a></span>
+          </label>
+          <button class="btn btn-primary" type="submit">Оставить заявку</button>
+        </form>
+        <div class="done" hidden tabindex="-1">
+          <i class="ph ph-check-circle" aria-hidden="true"></i>
+          <h3>Заявка отправлена</h3>
+          <p>Напишем вам в ближайшее время, чтобы подобрать формат и время тестирования.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" aria-label="Отзыв крупно">
+  <img src="" alt="">
+  <button type="button" aria-label="Закрыть"><i class="ph ph-x" aria-hidden="true"></i></button>
+</dialog>
+
+<footer class="footer">
+  <div class="wrap grid">
+    <div class="brand">
+      <a class="logo logo-lg" href="#" aria-label="Beyond Words, на главную"><img src="assets/logo-gradient.svg" width="164" height="120" alt="Beyond Words"></a>
+      <p>Онлайн-школа английского для взрослых.</p>
+    </div>
+    <nav aria-label="Разделы сайта">
+      <ul>
+        <li><a href="#course">Марафон для начинающих</a></li>
+        <li><a href="#groups">Группы для продолжающих</a></li>
+        <li><a href="#team">Кто мы</a></li>
+        <li><a href="#clubs">Разговорные клубы</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+      </ul>
+    </nav>
+    <div class="contacts">
+      <a class="tg" href="https://t.me/" target="_blank" rel="noopener"><i class="ph ph-telegram-logo" aria-hidden="true"></i><span>Telegram</span></a>
+      <!-- TODO: email школы -->
+      <a href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+    <!-- TODO: реквизиты (ИП/ООО, ИНН) нужны для приёма оплаты -->
+    <div class="legal">
+      <span>&copy; 2026 Beyond Words</span>
+      <a href="#privacy" id="privacy">Политика конфиденциальности</a>
+      <a href="#offer">Договор оферты</a>
+      <span>ИП Фамилия И. О., ИНН 000000000000</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  // Мобильное меню
+  const burger = document.querySelector('.burger');
+  const panel = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    const open = panel.dataset.open !== 'true';
+    panel.dataset.open = open;
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burger.querySelector('i').className = 'ph ' + (open ? 'ph-x' : 'ph-list');
+  });
+  panel.addEventListener('click', e => { if (e.target.closest('a')) burger.click(); });
+
+  // Закреплённый блок «Почему в этот раз получится»: считаем высоту шапки и отступы для синхронного ухода
+  const stage = document.querySelector(".method-stage");
+  function layoutMethod() {
+    const head = stage.querySelector(".method-head");
+    const usual = stage.querySelector(".usual");
+    const stack = stage.querySelector(".flag-stack");
+    const cards = stack.querySelectorAll(".flag-card");
+    const last = cards[cards.length - 1];
+    const cs = getComputedStyle(stage);
+    const headCol = parseFloat(cs.getPropertyValue("--head")) || 44;
+    stage.style.setProperty("--mhead", head.offsetHeight + "px");
+    // от низа шапки до низа собранной стопки: подзаголовок + (n-1) полосок + последняя карточка
+    const tail = headCol + (cards.length - 1) * (stack.clientWidth / 8) + last.offsetHeight;
+    // что лежит в контейнере шапки ниже стопки (на телефоне это «Как обычно»)
+    const after = stage.getBoundingClientRect().bottom - stack.getBoundingClientRect().bottom;
+    stage.style.setProperty("--head-mb", Math.max(0, tail + after) + "px");
+    const usualInGrid = getComputedStyle(usual).position === "sticky";
+    stage.style.setProperty("--usual-mb", usualInGrid ? (tail - usual.offsetHeight) + "px" : "0px");
+    // Чтобы стопка уходила целиком, а не «складывалась», низ margin-box каждой карточки
+    // и подзаголовка должен совпадать с низом собранной стопки. Отступ между карточками в потоке
+    // сохраняем 28px за счёт компенсирующего margin-top следующей карточки (схлопывание отступов).
+    const gap = 28, s = stack.clientWidth / 8, n = cards.length, hLast = last.offsetHeight;
+    cards.forEach((c, i) => {
+      const x = (n - 1 - i) * s + hLast - c.offsetHeight;
+      c.style.marginBottom = x + "px";
+      const next = cards[i + 1];
+      if (next) next.style.marginTop = (x >= gap ? gap - x : x >= 0 ? gap : gap - x) + "px";
+    });
+    const h3 = stage.querySelector(".ours > h3");
+    const h3mb = (n - 1) * s + hLast;
+    h3.style.marginBottom = h3mb + "px";
+    stack.style.marginTop = -h3mb + "px";
+  }
+  let raf = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layoutMethod); }).observe(stage);
+  if (document.fonts) document.fonts.ready.then(layoutMethod);
+
+  // Появление секций при прокрутке
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal, .review-stage').forEach(el => io.observe(el));
+
+  // Отзывы: клик открывает скриншот в исходном размере
+  const lb = document.querySelector(".lightbox");
+  document.querySelectorAll(".shot").forEach(btn => btn.addEventListener("click", () => {
+    const img = btn.querySelector("img");
+    lb.querySelector("img").src = img.src;
+    lb.querySelector("img").alt = img.alt;
+    lb.showModal();
+  }));
+  lb.addEventListener("click", () => lb.close());
+
+  // Кнопки, которые ведут к форме, подставляют формат
+  const formatSelect = document.getElementById('f-format');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-format]');
+    if (a) formatSelect.value = a.dataset.format;
+  });
+
+  // Тест уровня
+  const levels = [
+    { lvl: 'Beginner, A0-A1', title: 'Вам подойдёт курс Beginner-Elementary', txt: 'Начнёте с основ, но без бесконечного Unit 1. За 3 месяца поднимете уровень.', cta: 'Купить курс', href: '#course', format: 'course' },
+    { lvl: 'Elementary, A1-A2', title: 'Вам подойдёт курс Beginner-Elementary', txt: 'Соберёте разрозненные знания в систему и перейдёте на следующий уровень за 3 месяца.', cta: 'Купить курс', href: '#course', format: 'course' },
+    { lvl: 'Pre-Intermediate, A2-B1', title: 'Вам подойдёт живая группа A2 или B1', txt: 'Вам нужна регулярная живая практика. Точную группу подберём на бесплатном тестировании.', cta: 'Оставить заявку', href: '#apply', format: 'groups' },
+    { lvl: 'Intermediate, B1-B2', title: 'Вам подойдёт живая группа B2', txt: 'Уберём барьер и добавим свободы в речи. Уровень уточним на бесплатном тестировании.', cta: 'Оставить заявку', href: '#apply', format: 'groups' }
+  ];
+  const result = document.getElementById('level-result');
+  document.querySelectorAll('input[name="lvl"]').forEach(input => {
+    input.addEventListener('change', () => {
+      const l = levels[input.value];
+      result.querySelector('.lvl').textContent = 'Ваш ориентир: ' + l.lvl;
+      result.querySelector('h3').textContent = l.title;
+      result.querySelector('.txt').textContent = l.txt;
+      const a = result.querySelector('a');
+      a.textContent = l.cta; a.href = l.href; a.dataset.format = l.format;
+      result.hidden = false;
+    });
+  });
+
+  // Форма заявки (прототип: без отправки)
+  const form = document.getElementById('apply-form');
+  const done = document.querySelector('.done');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let firstBad = null;
+    [['f-name'], ['f-contact']].forEach(([id]) => {
+      const input = document.getElementById(id);
+      const bad = !input.value.trim();
+      input.closest('.field').classList.toggle('invalid', bad);
+      input.setAttribute('aria-invalid', bad);
+      if (bad && !firstBad) firstBad = input;
+    });
+    const consent = document.getElementById('f-consent');
+    document.getElementById('f-consent-wrap').classList.toggle('invalid', !consent.checked);
+    if (!consent.checked && !firstBad) firstBad = consent;
+    if (firstBad) { firstBad.focus(); return; }
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+  form.addEventListener('input', e => {
+    const f = e.target.closest('.field');
+    if (f && e.target.value.trim()) { f.classList.remove('invalid'); e.target.removeAttribute('aria-invalid'); }
+    if (e.target.id === 'f-consent' && e.target.checked) document.getElementById('f-consent-wrap').classList.remove('invalid');
+  });
+</script>
+</body>
+</html>

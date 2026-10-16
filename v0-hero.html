@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Превью для заказчика: не индексировать. На боевом сайте эту строку удалить -->
+<meta name="robots" content="noindex, nofollow">
+<title>Beyond Words - английский для взрослых</title>
+<meta name="description" content="Онлайн-школа английского для взрослых. Самостоятельный курс с куратором и живые группы A2-B2. Для тех, кто больше не хочет начинать сначала.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Прототип: в продакшене шрифты самохостим (font-display: swap) -->
+<link href="https://fonts.googleapis.com/css2?family=Geologica:slnt,wght,SHRP@-12..0,300..800,0..100&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+  /*
+    Токены. Радиусы: всё интерактивное = pill, контейнеры = 20px.
+    Розовый = единственный акцент. Жёлтый = только «маркер» под тёмным текстом.
+  */
+  :root {
+    --bg: #f6f3f5;
+    --surface: #fffcfd;
+    --ink: #211a26;
+    --muted: #5f5566;
+    --line: rgba(33, 26, 38, .12);
+    --pink: #ee4397;
+    --yellow: #fff06d;
+    --on-yellow: #211a26;
+    --shadow: 0 40px 80px -40px rgba(150, 30, 95, .35), 0 2px 6px rgba(120, 30, 80, .06);
+
+    --display: "Geologica", system-ui, sans-serif;
+    --body: "Onest", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --gutter: clamp(16px, 3vw, 40px);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16111a;
+      --surface: #221a28;
+      --ink: #f4eef5;
+      --muted: #b3a8b8;
+      --line: rgba(244, 238, 245, .12);
+      --shadow: 0 40px 80px -40px rgba(0, 0, 0, .7), 0 0 0 1px rgba(244, 238, 245, .06);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16111a;
+    --surface: #221a28;
+    --ink: #f4eef5;
+    --muted: #b3a8b8;
+    --line: rgba(244, 238, 245, .12);
+    --shadow: 0 40px 80px -40px rgba(0, 0, 0, .7), 0 0 0 1px rgba(244, 238, 245, .06);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+
+  /* Промо-полоса */
+  .promo {
+    display: block;
+    background: var(--yellow);
+    color: var(--on-yellow);
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .promo .wrap {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 40px; padding-block: 8px; text-align: center;
+  }
+  .promo b { font-weight: 600; }
+  .promo i { font-size: 16px; transition: transform .3s var(--ease); }
+  .promo:hover i { transform: translateX(3px); }
+
+  /* Навигация */
+  .nav .wrap {
+    height: 72px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .logo {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -.03em;
+    text-decoration: none;
+    font-variation-settings: "SHRP" 100;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--pink); }
+  .nav nav { margin-right: auto; }
+  .nav ul {
+    display: flex; gap: 28px; list-style: none; margin: 0 0 0 16px; padding: 0;
+  }
+  .nav ul a {
+    text-decoration: none; font-size: 15px; font-weight: 500; color: var(--muted);
+    transition: color .2s;
+  }
+  .nav ul a:hover { color: var(--ink); }
+  .tg {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 40px; padding: 0 16px 0 12px;
+    border: 1.5px solid var(--line); border-radius: 999px;
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    transition: border-color .2s, transform .2s var(--ease);
+  }
+  .tg i { font-size: 20px; }
+  .tg:hover { border-color: var(--ink); }
+  .tg:active { transform: scale(.98); }
+  .burger {
+    display: none;
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: none; color: var(--ink);
+    font-size: 20px; cursor: pointer; align-items: center; justify-content: center;
+  }
+  .menu-panel { display: none; }
+
+  /* Хиро */
+  .hero {
+    min-height: calc(100dvh - 112px);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-content: center;
+    padding-block: 40px 64px;
+  }
+  h1 {
+    grid-column: 1 / -1;
+    margin: 0 0 48px;
+    font-family: var(--display);
+    font-weight: 650;
+    font-size: clamp(38px, 4.9vw, 70px);
+    line-height: 1.06;
+    letter-spacing: -.035em;
+    font-variation-settings: "SHRP" 100;
+  }
+  h1 .line { display: block; }
+  h1 em {
+    font-style: oblique 12deg;
+    font-variation-settings: "SHRP" 100, "slnt" -12;
+    color: var(--pink);
+    padding-right: .06em;
+  }
+  .lead {
+    grid-column: 1 / span 6;
+    align-self: start;
+  }
+  .lead p {
+    margin: 0 0 32px;
+    max-width: 44ch;
+    font-size: 19px;
+    color: var(--muted);
+  }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    height: 56px; border-radius: 999px;
+    font-family: var(--body); font-size: 17px; font-weight: 600;
+    text-decoration: none; white-space: nowrap;
+    transition: transform .25s var(--ease), background-color .2s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: scale(.98); }
+  .btn-primary {
+    background: var(--ink); color: var(--bg);
+    padding: 0 8px 0 24px;
+  }
+  .btn-primary .price {
+    display: inline-flex; align-items: center;
+    height: 40px; padding: 0 16px; border-radius: 999px;
+    background: var(--yellow); color: var(--on-yellow);
+    font-weight: 600;
+  }
+  .btn-ghost {
+    padding: 0 24px;
+    border: 1.5px solid var(--line); color: var(--ink);
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* Сигнатура: тетрадь попыток */
+  .attempts {
+    grid-column: 7 / -1;
+    align-self: start;
+    margin-top: -8px;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 28px 32px 32px;
+    box-shadow: var(--shadow);
+    transform: rotate(-1.5deg);
+  }
+  .attempts h2 {
+    margin: 0 0 16px;
+    font-family: var(--mono);
+    font-size: 13px; font-weight: 500;
+    color: var(--muted);
+  }
+  .attempts ol { list-style: none; margin: 0; padding: 0; }
+  .attempts li {
+    display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .attempts li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .unit {
+    position: relative;
+    justify-self: start;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(18px, 1.6vw, 22px);
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .when { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  .struck .unit { color: var(--muted); }
+  .struck .unit::after {
+    content: "";
+    position: absolute; left: -4px; right: -4px; top: 54%;
+    height: 3px; border-radius: 2px;
+    background: var(--pink);
+    transform-origin: left center;
+  }
+  .now .unit {
+    isolation: isolate;
+    color: var(--on-yellow);
+    font-weight: 600;
+    padding: 0 6px;
+    margin-left: -6px;
+  }
+  .now .unit::before {
+    content: "";
+    position: absolute; inset: 2px 0 0;
+    z-index: -1;
+    background: var(--yellow);
+    border-radius: 4px;
+    transform-origin: left center;
+  }
+  .now .when { color: var(--ink); font-weight: 500; }
+
+  /* Движение: зачёркивания по очереди рассказывают историю, маркер ставит точку */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { opacity: 0; transform: translateY(18px); animation: rise .9s var(--ease) forwards; animation-delay: var(--d, 0s); }
+    .attempts.rise { transform: translateY(24px) rotate(-1.5deg); animation-name: rise-card; }
+    .struck .unit::after { transform: scaleX(0); animation: strike .45s var(--ease) forwards; animation-delay: calc(1s + var(--i) * .32s); }
+    .now .unit::before { transform: scaleX(0); animation: strike .6s var(--ease) forwards; animation-delay: 2.45s; }
+    .now .unit { animation: ink-on-yellow .01s linear forwards 2.5s; color: var(--ink); }
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes rise-card { to { opacity: 1; transform: rotate(-1.5deg); } }
+  @keyframes strike { to { transform: scaleX(1); } }
+  @keyframes ink-on-yellow { to { color: var(--on-yellow); } }
+
+  /* Планшет */
+  @media (max-width: 1080px) {
+    .nav ul { gap: 20px; }
+    .lead { grid-column: 1 / span 6; }
+    .attempts { grid-column: 7 / -1; padding: 24px; }
+  }
+  /* Мобильный: одна колонка */
+  @media (max-width: 767px) {
+    .nav .wrap { height: 64px; gap: 12px; }
+    .nav ul { display: none; }
+    .tg { margin-left: auto; padding: 0; width: 40px; justify-content: center; }
+    .tg span { display: none; }
+    .burger { display: inline-flex; }
+    .menu-panel[data-open="true"] { display: block; border-top: 1px solid var(--line); }
+    .menu-panel ul { list-style: none; margin: 0; padding: 8px 0 16px; }
+    .menu-panel a { display: block; padding: 12px 0; font-size: 18px; font-weight: 500; text-decoration: none; }
+
+    .promo { font-size: 14px; }
+    .hero { display: block; min-height: 0; padding-block: 32px 48px; }
+    h1 { margin-bottom: 20px; font-size: clamp(34px, 9.4vw, 44px); }
+    h1 .line { display: inline; }
+    .lead p { font-size: 17px; margin-bottom: 24px; }
+    .ctas { flex-direction: column; }
+    .btn { width: 100%; justify-content: space-between; font-size: 16px; }
+    .btn-ghost { justify-content: center; }
+    .attempts { margin-top: 40px; padding: 20px; transform: rotate(-1deg); }
+    .attempts.rise { transform: translateY(24px) rotate(-1deg); }
+    .attempts li { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
+    .unit { font-size: 17px; }
+    .when { font-size: 12px; }
+  }
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    @keyframes rise-card { to { opacity: 1; transform: rotate(-1deg); } }
+  }
+</style>
+</head>
+<body>
+
+<a class="promo" href="#course">
+  <span class="wrap">
+    <span>Первые 50 учеников проходят курс Beginner-Elementary за <b>5&nbsp;000&nbsp;₽</b></span>
+    <i class="ph ph-arrow-right" aria-hidden="true"></i>
+  </span>
+</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#">Beyond<span> </span>Words</a>
+    <nav aria-label="Основное меню">
+      <ul>
+        <li><a href="#course">Курс</a></li>
+        <li><a href="#groups">Живые группы</a></li>
+        <li><a href="#team">Кто мы</a></li>
+        <li><a href="#clubs">Клубы</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+      </ul>
+    </nav>
+    <a class="tg" href="https://t.me/" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+      <i class="ph ph-telegram-logo" aria-hidden="true"></i><span>Telegram</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="menu-panel" id="menu" data-open="false">
+    <ul class="wrap">
+      <li><a href="#course">Курс</a></li>
+      <li><a href="#groups">Живые группы</a></li>
+      <li><a href="#team">Кто мы</a></li>
+      <li><a href="#clubs">Клубы</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>
+      <span class="line rise" style="--d:.05s">Английский для тех, кто больше</span>
+      <span class="line rise" style="--d:.15s">не хочет начинать <em>сначала</em></span>
+    </h1>
+
+    <div class="lead rise" style="--d:.3s">
+      <p>Система вместо набора правил и формат, который помещается в жизнь взрослого человека. Самостоятельно с куратором или в живой группе.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#course">Я Beginner / Elementary <span class="price">5&nbsp;000&nbsp;₽</span></a>
+        <a class="btn btn-ghost" href="#level-test">Узнать свой уровень</a>
+      </div>
+    </div>
+
+    <figure class="attempts rise" style="--d:.45s" aria-label="Иллюстрация: четыре попытки начать с Unit 1, пятая доходит до Unit 2">
+      <h2>Попытки выучить английский</h2>
+      <ol>
+        <li class="struck" style="--i:0"><span class="unit">Unit 1. Present Simple</span><span class="when">2016</span></li>
+        <li class="struck" style="--i:1"><span class="unit">Unit 1. Present Simple</span><span class="when">2019</span></li>
+        <li class="struck" style="--i:2"><span class="unit">Unit 1. Present Simple</span><span class="when">после отпуска</span></li>
+        <li class="struck" style="--i:3"><span class="unit">Unit 1. Present Simple</span><span class="when">с понедельника</span></li>
+        <li class="now"><span class="unit">Unit 2. Present Continuous</span><span class="when">в этот раз</span></li>
+      </ol>
+    </figure>
+  </section>
+</main>
+
+<script>
+  const burger = document.querySelector('.burger');
+  const panel = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    const open = panel.dataset.open !== 'true';
+    panel.dataset.open = open;
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burger.querySelector('i').className = 'ph ' + (open ? 'ph-x' : 'ph-list');
+  });
+  panel.addEventListener('click', e => { if (e.target.closest('a')) burger.click(); });
+</script>
+</body>
+</html>
