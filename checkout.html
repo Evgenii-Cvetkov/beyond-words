@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оформление заказа — Beyond Words</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/logo-gradient.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/test/flow.css">
+  <script type="module" src="assets/test/checkout.js"></script>
+</head>
+<body>
+  <header class="flow-header">
+    <div class="shell">
+      <a class="brand" href="./"><img src="assets/logo-gradient.svg" alt="Beyond Words"></a>
+      <a href="./#formats">Форматы обучения</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="order-card" id="empty-order">
+      <h1>Выберите формат</h1>
+      <p class="lead">Откройте оформление из карточки курса или с результата теста.</p>
+      <a class="button" href="./#formats">Посмотреть форматы</a>
+    </section>
+    <section class="order-card" id="order" aria-labelledby="order-title" hidden>
+      <p class="kicker">Оформление заказа · Превью</p>
+      <h1 id="order-title"></h1>
+      <p class="lead" id="order-next"></p>
+      <fieldset class="order-options" id="order-options" hidden>
+        <legend>Выберите вариант</legend>
+        <div id="plan-choices" class="choices"></div>
+      </fieldset>
+      <output class="order-price" id="order-price"></output>
+      <p class="hint" id="order-summary"></p>
+      <p class="preview-note">Это демонстрация оплаты. Банковские данные не нужны, деньги не списываются.</p>
+      <div class="actions">
+        <button type="button" class="button" id="simulate">Проверить сценарий оплаты</button>
+        <a class="button secondary" id="order-question" href="./#apply">Задать вопрос</a>
+      </div>
+      <p class="preview-note" id="confirmation" role="status" tabindex="-1" hidden>Демонстрационный сценарий завершён. Платёж не проведён, запись и доступ к курсу не оформлены.</p>
+      <div class="actions"><a id="order-back" href="./#formats">Вернуться к форматам</a></div>
+    </section>
+  </main>
+</body>
+</html>

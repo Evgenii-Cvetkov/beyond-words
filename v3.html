@@ -539,6 +539,14 @@
   @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
     @keyframes rise-card { to { opacity: 1; transform: rotate(-1deg); } }
   }
+
+  .people:has(> .person:only-child) { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) {
+    .people > .person:only-child { display: grid; grid-template-columns: minmax(160px, .85fr) minmax(0, 1fr); column-gap: 28px; align-content: start; }
+    .people > .person:only-child .photo { grid-column: 1; grid-row: 1 / 4; align-self: start; margin: 0; }
+    .people > .person:only-child h3, .people > .person:only-child p { grid-column: 2; }
+  }
+
 </style>
 <script type="application/ld+json">
 {
@@ -741,21 +749,18 @@
   <section class="section reviews" id="reviews" aria-labelledby="reviews-title" style="padding-top:0">
     <div class="wrap">
       <h2 id="reviews-title" class="reveal">Отзывы <span class="hl">учеников</span></h2>
-      <!-- Цитата из отзыва Натальи Новиковой (assets/reviews/review-7.jpg) -->
+      <!-- Цитата из отзыва Дмитрия Дикого (assets/reviews/review-4.jpg) -->
       <blockquote class="quote reveal">
-        <p>«Часто я бросаю или пропускаю, но с вами, Анна, хотелось быть на каждом занятии.»</p>
-        <footer><b>Наталья Новикова</b>, ученица Beyond Words</footer>
+        <p>«Аня, очень ценю вас за то, что я не только английский изучаю, но и узнаю много нового и интересного.»</p>
+        <footer><b>Дмитрий Дикий</b>, ученик Beyond Words</footer>
       </blockquote>
     </div>
     <!-- Скриншоты отзывов из Telegram: показываем в исходных пропорциях, «кирпичной» сеткой -->
     <ul class="shots reveal" aria-label="Скриншоты отзывов учеников">
-      <li style="--w:1048"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Натальи Новиковой: очень позитивное обучение, с Анной хотелось быть на каждом занятии, почувствовала новую ступеньку в английском"><img src="assets/reviews/review-7.jpg" width="1048" height="362" loading="lazy" alt="Отзыв Натальи Новиковой: очень позитивное обучение, с Анной хотелось быть на каждом занятии, почувствовала новую ступеньку в английском"></button></li>
       <li style="--w:1046"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Наташи Гудым: понравилась подача материала и весёлый преподаватель, после разговорного клуба появился шанс заговорить"><img src="assets/reviews/review-3.jpg" width="1046" height="354" loading="lazy" alt="Отзыв Наташи Гудым: понравилась подача материала и весёлый преподаватель, после разговорного клуба появился шанс заговорить"></button></li>
-      <li style="--w:682"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Маши Бауж: всё очень структурно и здорово, Светин акцент вдохновляет поработать над своим"><img src="assets/reviews/review-1.jpg" width="682" height="272" loading="lazy" alt="Отзыв Маши Бауж: всё очень структурно и здорово, Светин акцент вдохновляет поработать над своим"></button></li>
       <li style="--w:1040"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Маши: Аня мега круто всё объясняет, весело, эмоционально, спасибо за игры и дискуссии"><img src="assets/reviews/review-6.jpg" width="1040" height="314" loading="lazy" alt="Отзыв Маши: Аня мега круто всё объясняет, весело, эмоционально, спасибо за игры и дискуссии"></button></li>
       <li style="--w:738"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв ученицы: занятия проходят интересно и живо, максимум живого общения, полезный канал с доп. ресурсами"><img src="assets/reviews/review-8.jpg" width="738" height="462" loading="lazy" alt="Отзыв ученицы: занятия проходят интересно и живо, максимум живого общения, полезный канал с доп. ресурсами"></button></li>
       <li style="--w:1046"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Лены Лебедевой о киноклубе: обсуждали фильм и выполняли задания, полтора часа пролетели незаметно"><img src="assets/reviews/review-5.jpg" width="1046" height="380" loading="lazy" alt="Отзыв Лены Лебедевой о киноклубе: обсуждали фильм и выполняли задания, полтора часа пролетели незаметно"></button></li>
-      <li style="--w:624"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Инны Пименовой: Света чудесная, позитивная, творческая, всё продумано и чётко выстроено"><img src="assets/reviews/review-2.jpg" width="624" height="244" loading="lazy" alt="Отзыв Инны Пименовой: Света чудесная, позитивная, творческая, всё продумано и чётко выстроено"></button></li>
       <li style="--w:1094"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Дмитрия Дикого: ценю Аню за то, что не только изучаю английский, но и узнаю много нового и интересного"><img src="assets/reviews/review-4.jpg" width="1094" height="204" loading="lazy" alt="Отзыв Дмитрия Дикого: ценю Аню за то, что не только изучаю английский, но и узнаю много нового и интересного"></button></li>
     </ul>
   </section>
@@ -765,8 +770,8 @@
     <div class="wrap grid">
       <div class="team-intro reveal">
         <h2 id="team-title">Кто <span class="hl">мы</span></h2>
-        <!-- TODO: история школы от Ани и Светы -->
-        <p class="intro">Мы сами учили английский по учебникам и знаем, почему его бросают. Поэтому учим иначе: системно, с живой речью и так, чтобы занятия помещались в жизнь.</p>
+        <!-- TODO: история школы -->
+        <p class="intro">В Beyond Words учим системно, с живой речью и так, чтобы занятия помещались в жизнь.</p>
       </div>
       <!-- Новые преподаватели добавляются ещё одной карточкой .person -->
       <div class="people">
@@ -774,13 +779,6 @@
           <!-- TODO: фото Ани, 4:5 -->
           <div class="photo"><img src="https://images.unsplash.com/photo-1595085610896-fb31cfd5d4b7?w=800&h=1000&q=75&auto=format&fit=crop&crop=faces" width="800" height="1000" loading="lazy" alt="Аня"></div>
           <h3>Аня</h3>
-          <p class="role">Преподаватель</p>
-          <p>Опыт, сертификаты и то, почему учит именно так. Два-три предложения от первого лица.</p>
-        </article>
-        <article class="person reveal" style="--d:.1s">
-          <!-- TODO: фото Светы, 4:5 -->
-          <div class="photo"><img src="https://images.unsplash.com/photo-1607569708758-0270aa4651bd?w=800&h=1000&q=75&auto=format&fit=crop&crop=faces" width="800" height="1000" loading="lazy" alt="Света"></div>
-          <h3>Света</h3>
           <p class="role">Преподаватель</p>
           <p>Опыт, сертификаты и то, почему учит именно так. Два-три предложения от первого лица.</p>
         </article>

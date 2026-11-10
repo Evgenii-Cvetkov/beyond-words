@@ -510,6 +510,14 @@
   @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
     @keyframes rise-card { to { opacity: 1; transform: rotate(-1deg); } }
   }
+
+  .people:has(> .person:only-child) { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) {
+    .people > .person:only-child { display: grid; grid-template-columns: minmax(160px, .85fr) minmax(0, 1fr); column-gap: 28px; align-content: start; }
+    .people > .person:only-child .photo { grid-column: 1; grid-row: 1 / 4; align-self: start; margin: 0; }
+    .people > .person:only-child h3, .people > .person:only-child p { grid-column: 2; }
+  }
+
 </style>
 <script type="application/ld+json">
 {
@@ -728,8 +736,8 @@
     <div class="wrap grid">
       <div class="team-intro reveal">
         <h2 id="team-title">Кто мы</h2>
-        <!-- TODO: история школы от Ани и Светы -->
-        <p class="intro">Мы сами учили английский по учебникам и знаем, почему его бросают. Поэтому учим иначе: системно, с живой речью и так, чтобы занятия помещались в жизнь.</p>
+        <!-- TODO: история школы -->
+        <p class="intro">В Beyond Words учим системно, с живой речью и так, чтобы занятия помещались в жизнь.</p>
       </div>
       <!-- Новые преподаватели добавляются ещё одной карточкой .person -->
       <div class="people">
@@ -737,13 +745,6 @@
           <!-- TODO: фото Ани, 4:5 -->
           <div class="photo" role="img" aria-label="Фото Ани">А</div>
           <h3>Аня</h3>
-          <p class="role">Преподаватель</p>
-          <p>Опыт, сертификаты и то, почему учит именно так. Два-три предложения от первого лица.</p>
-        </article>
-        <article class="person reveal" style="--d:.1s">
-          <!-- TODO: фото Светы, 4:5 -->
-          <div class="photo" role="img" aria-label="Фото Светы">С</div>
-          <h3>Света</h3>
           <p class="role">Преподаватель</p>
           <p>Опыт, сертификаты и то, почему учит именно так. Два-три предложения от первого лица.</p>
         </article>

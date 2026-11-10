@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест по английскому — Beyond Words</title>
+  <meta name="description" content="Бесплатный тест Beyond Words из 32 заданий на уровень английского от A1 до B2.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/logo-gradient.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/test/flow.css">
+  <script type="module" src="assets/test/test.js"></script>
+</head>
+<body>
+  <header class="flow-header">
+    <div class="shell">
+      <a class="brand" href="./"><img src="assets/logo-gradient.svg" alt="Beyond Words"></a>
+      <a href="./">На главную</a>
+    </div>
+  </header>
+  <main class="shell">
+    <noscript><p>Для прохождения теста включите JavaScript в браузере.</p></noscript>
+    <section id="intro" class="intro-card" aria-labelledby="intro-title">
+      <p class="kicker">32 задания</p>
+      <h1 id="intro-title">Узнайте свой <mark>уровень</mark></h1>
+      <p id="intro-lead" class="lead"></p>
+      <ul id="instructions" class="instructions"></ul>
+      <p id="resume-note" class="hint" hidden></p>
+      <div class="actions">
+        <button id="start" class="button" type="button" disabled>Начать тест</button>
+        <button id="intro-reset" class="plain" type="button" hidden>Начать заново</button>
+      </div>
+    </section>
+
+    <section id="quiz" aria-label="Задания теста" hidden>
+      <div class="progress-row"><span id="position"></span><span id="answered" aria-live="polite"></span></div>
+      <progress id="progress" max="32" value="0" aria-label="Отвечено заданий"></progress>
+      <div id="question-layout" class="question-layout">
+        <aside id="material" class="material" aria-labelledby="material-title" hidden>
+          <h2 id="material-title"></h2>
+          <div id="material-body"></div>
+        </aside>
+        <div class="question-card">
+          <p id="question-number" class="kicker"></p>
+          <h1 id="question-title" lang="en" tabindex="-1"></h1>
+          <fieldset class="choices" id="choices" aria-labelledby="question-title" lang="en"></fieldset>
+          <p id="feedback" class="feedback" role="status"></p>
+          <div class="question-controls">
+            <button class="button secondary" id="back" type="button">Назад</button>
+            <button class="button" id="next" type="button">Дальше</button>
+            <button class="plain" id="exit" type="button">Сохранить и выйти</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="result-card" aria-labelledby="result-title" hidden>
+      <p class="kicker">Результат теста</p>
+      <h1 id="result-title" tabindex="-1">Ваш предварительный уровень — <mark id="level"></mark></h1>
+      <p class="lead" id="result-description"></p>
+      <ul id="scores" class="score-list" aria-label="Баллы по блокам"></ul>
+      <div id="level-details" hidden>
+        <p><strong>Вы уже умеете</strong> понимать основную информацию в знакомых бытовых ситуациях, рассказывать о прошлом и говорить на знакомые темы.</p>
+        <p><strong>Сейчас вам сложнее</strong> выражать более длинные мысли, быстро подбирать конструкции и понимать речь, когда информация становится менее предсказуемой.</p>
+      </div>
+      <div class="recommendation">
+        <p class="kicker">Подходящий формат</p>
+        <h2 id="recommended"></h2>
+        <p id="recommendation-note"></p>
+      </div>
+      <div class="actions">
+        <a id="pay" class="button" href="checkout.html">Перейти к оплате</a>
+        <a id="ask" class="button secondary" href="./#apply">Задать вопрос</a>
+        <button id="result-reset" class="plain" type="button">Пройти заново</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Начать заново?</h2>
+    <p>Ответы и результат текущего прохождения будут удалены.</p>
+    <form method="dialog" class="actions">
+      <button class="button secondary" value="cancel" autofocus>Продолжить текущий тест</button>
+      <button class="button" value="reset">Начать заново</button>
+    </form>
+  </dialog>
+</body>
+</html>
