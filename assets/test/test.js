@@ -4,8 +4,8 @@ const get = id => document.getElementById(id);
 const storageKey = 'beyond-words-level-test-v1';
 const blocks = ['A1', 'A2', 'B1', 'B2'];
 const outcomes = [
-  { level: 'A0 / Pre-A1', product: 'beginner', title: 'Марафон Beginner', description: 'Вы в самом начале пути. Вам нужна последовательная база без необходимости подстраиваться под расписание преподавателя.' },
-  { level: 'A1', product: 'elementary', title: 'Марафон Elementary', description: 'У вас уже есть база — проблема в том, что она пока не стала рабочей системой.' },
+  { level: 'A0 / Pre-A1', product: 'beginner', title: 'Курс Beginner', description: 'Вы в самом начале пути. Вам нужна последовательная база без необходимости подстраиваться под расписание преподавателя.' },
+  { level: 'A1', product: 'elementary', title: 'Курс Elementary', description: 'У вас уже есть база — проблема в том, что она пока не стала рабочей системой.' },
   { level: 'A2', product: 'a2', title: 'Группа A2', description: 'Базовый английский у вас уже есть. Следующий шаг — начать гораздо больше им пользоваться.' },
   { level: 'B1', product: 'b1', title: 'Группа B1', description: 'Вы уже можете общаться. Теперь задача — выйти из безопасного английского и научиться выражать более сложные мысли.' },
   { level: 'B2', product: 'b2', title: 'Группа B2', description: 'Вам уже не нужно «учить английский вообще». Вам нужна точность, диапазон и сложная разговорная практика.' }

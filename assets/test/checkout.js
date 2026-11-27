@@ -3,9 +3,9 @@ const params = new URLSearchParams(location.search);
 const product = params.get('product');
 const fromTest = params.get('from') === 'test';
 const courseNames = {
-  course: 'Онлайн-марафон для начинающих',
-  beginner: 'Марафон Beginner',
-  elementary: 'Марафон Elementary'
+  course: 'Онлайн-курс для начинающих',
+  beginner: 'Курс Beginner',
+  elementary: 'Курс Elementary'
 };
 const coursePlans = [
   { key: 'self', label: 'Самостоятельно', price: '5 000 ₽' },
