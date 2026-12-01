@@ -397,7 +397,7 @@
   */
   @media (min-width: 1081px) {
     .review-stage { position: relative; aspect-ratio: 3 / 2; container-type: size; display: grid; place-items: center; }
-    .review-stage .quote { position: relative; z-index: 2; width: min(600px, 46%); margin: 0; text-align: center; }
+    .review-stage .quote { position: relative; z-index: 2; width: min(600px, 40%); margin: 0; text-align: center; }
     .review-stage .quote p { max-width: none; font-size: clamp(28px, 2.6vw, 40px); }
     .review-stage .shots { position: absolute; inset: 0; columns: auto; margin: 0; padding: 0; max-width: none; }
     .review-stage .shots li {
@@ -436,6 +436,36 @@
   .lightbox img { display: block; max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 16px; }
   .lightbox button { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: var(--surface); color: var(--ink); font-size: 22px; cursor: pointer; display: grid; place-items: center; }
 
+  /* Достижения учеников */
+  .achievement {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px); align-items: start; margin-top: 40px;
+    padding: clamp(24px, 4vw, 56px); border-radius: 20px;
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .achievement h3 { font-size: clamp(24px, 2.8vw, 36px); margin-bottom: 20px; }
+  .achievement blockquote { margin: 0; }
+  .achievement blockquote p { max-width: 62ch; }
+  .achievement blockquote p:first-child { margin-top: 0; }
+  .achievement-author { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .achievement details { border: 0; }
+  .achievement summary { width: fit-content; gap: 12px; padding: 8px 0; font: 600 16px var(--body); }
+  .achievement details p { margin: 16px 0; color: var(--ink); }
+  .achievement-result {
+    padding: clamp(20px, 3vw, 32px); background: var(--surface-2); border-radius: 16px;
+    min-width: 0;
+  }
+  .achievement-result .score {
+    display: block; font-family: var(--display); font-size: clamp(40px, 5vw, 64px);
+    font-weight: 600; line-height: 1.05; letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+  }
+  .achievement-result .score small { font-size: .5em; letter-spacing: 0; }
+  .achievement-result .score-caption { margin: 8px 0 24px; color: var(--muted); }
+  .achievement-result figure { margin: 0; }
+  .achievement-result .shot { width: 100%; }
+  .achievement-result .shot img { border-radius: 10px; height: auto; width: 100%; }
+  .achievement-result figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
   /* Кто я */
   .team .grid { align-items: start; }
   .team-intro { grid-column: 1 / span 4; position: sticky; top: 32px; }
@@ -453,6 +483,15 @@
   .person h3 { font-size: 26px; }
   .person .role { margin: 4px 0 12px; color: var(--muted); font-size: 15px; font-family: var(--mono); }
   .person p { margin: 0; color: var(--muted); }
+  .person-info { min-width: 0; }
+  .person-metrics {
+    display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 20px 0;
+  }
+  .person-metrics div { display: flex; flex-direction: column; }
+  .person-metrics strong { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.15; }
+  .person-metrics span { font-size: 14px; color: var(--muted); }
+  .person-credentials { margin: 0; padding: 0; list-style: none; }
+  .person-credentials li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; }
 
   /* Ещё форматы: бенто */
   .bento { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: auto auto; gap: 24px; margin-top: 48px; }
@@ -806,10 +845,11 @@
     .review-hint { margin: 0 0 28px; }
     .quote { margin-bottom: 32px; }
     .people { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .people .person { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; align-content: start; }
+    .achievement { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+    .achievement-result { grid-row: 1; }
+    .people .person { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
     .person:nth-child(even) { margin-top: 0; }
-    .person .photo { grid-column: 1; grid-row: 1 / 4; align-self: start; margin: 0; }
-    .person h3, .person p { grid-column: 2; }
+    .person .photo { aspect-ratio: 3 / 2; margin: 0; }
     .person h3 { font-size: 24px; }
     .person p { font-size: 15px; line-height: 1.6; }
     .person .role { margin: 4px 0 8px; font-size: 13px; }
@@ -822,9 +862,8 @@
 
   .people:has(> .person:only-child) { grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 768px) {
-    .people > .person:only-child { display: grid; grid-template-columns: minmax(160px, .85fr) minmax(0, 1fr); column-gap: 28px; align-content: start; }
-    .people > .person:only-child .photo { grid-column: 1; grid-row: 1 / 4; align-self: start; margin: 0; }
-    .people > .person:only-child h3, .people > .person:only-child p { grid-column: 2; }
+    .people > .person:only-child { display: grid; grid-template-columns: minmax(160px, .85fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+    .people > .person:only-child .photo { margin: 0; }
   }
 
   #apply-form textarea { width: 100%; min-height: 104px; resize: vertical; padding: 12px 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--field-border); border-radius: 12px; font: inherit; }
@@ -1061,8 +1100,43 @@
       <li style="--w:738; --x:17; --y:80; --r:-2; --i:2"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв ученицы: занятия проходят интересно и живо, максимум живого общения, полезный канал с доп. ресурсами"><img src="assets/reviews/review-8.jpg" width="738" height="462" loading="lazy" alt="Отзыв ученицы: занятия проходят интересно и живо, максимум живого общения, полезный канал с доп. ресурсами"></button></li>
       <li style="--w:1046; --x:83; --y:80; --r:3; --i:3"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Лены Лебедевой о киноклубе: обсуждали фильм и выполняли задания, полтора часа пролетели незаметно"><img src="assets/reviews/review-5.jpg" width="1046" height="380" loading="lazy" alt="Отзыв Лены Лебедевой о киноклубе: обсуждали фильм и выполняли задания, полтора часа пролетели незаметно"></button></li>
       <li style="--w:1094; --x:50; --y:9; --r:-2; --i:4"><button class="shot" type="button" aria-label="Открыть крупнее: Отзыв Дмитрия Дикого: ценю Аню за то, что не только изучаю английский, но и узнаю много нового и интересного"><img src="assets/reviews/review-4.jpg" width="1094" height="204" loading="lazy" alt="Отзыв Дмитрия Дикого: ценю Аню за то, что не только изучаю английский, но и узнаю много нового и интересного"></button></li>
+      <li style="--w:930; --x:15; --y:49; --r:2; --i:5"><button class="shot" type="button" aria-label="Открыть крупнее: отзыв ученицы об улучшении результата пробного IELTS с 3.0 до 5.5"><img src="assets/reviews/review-9.jpg" width="930" height="374" loading="lazy" alt="Отзыв ученицы: с начального уровня до 5.5 на пробном IELTS, занятия с Анной проходят легко и интересно"></button></li>
+      <li style="--w:930; --x:85; --y:49; --r:-2; --i:6"><button class="shot" type="button" aria-label="Открыть крупнее: отзыв Дарьи Татаровой о пробном IELTS на 5.5"><img src="assets/reviews/review-10.jpg" width="930" height="378" loading="lazy" alt="Отзыв Дарьи Татаровой: с 3 до 5.5 на пробном IELTS, улучшила грамматику, лексику и говорение"></button></li>
     </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="section achievements" id="achievements" aria-labelledby="achievements-title">
+    <div class="wrap">
+      <h2 id="achievements-title">Достижения <span class="hl">учеников</span></h2>
+      <article class="achievement reveal">
+        <div class="achievement-story">
+          <h3>TOEFL C1 и поступление в бизнес-школу Европы</h3>
+          <p class="achievement-author">История ученицы Анны</p>
+          <blockquote>
+            <p>Анна — уникальный педагог, и говорю это без преувеличения.</p>
+            <p>Это человек, который не боится сложных случаев, берётся за работу, продумывает стратегию и добивается результата. На подготовку к SAT у нас был всего один месяц, а к TOEFL на уровень C1, немногим больше, причём стартовали мы почти с нуля. Если бы я встретила другого педагога, то определённо не смогла бы поступить в топовую бизнес-школу Европы.</p>
+            <details>
+              <summary>Читать отзыв полностью <i class="ph ph-plus" aria-hidden="true"></i></summary>
+              <p>Анна стала не только моим преподавателем английского, но и научила меня учиться в целом. Специальные техники запоминания и освоения новых навыков позволили мне сдавать экзамены, точно зная, что я готова.</p>
+              <p>И, конечно, это человек, который был рядом на протяжении всего пути и поддерживал меня несмотря на все трудности, а их было предостаточно.</p>
+              <p>Сейчас, оглядываясь назад, я не представляю, как сложилась бы моя жизнь, если бы Анна не стала моим педагогом. Я бесконечно благодарна, что когда-то попала именно к Вам.</p>
+              <p>СПАСИБО!</p>
+            </details>
+          </blockquote>
+        </div>
+        <div class="achievement-result">
+          <strong class="score">100 <small>из 120</small></strong>
+          <p class="score-caption">TOEFL iBT · уровень C1</p>
+          <figure>
+            <button type="button" class="shot" aria-label="Открыть крупнее результаты TOEFL">
+              <img src="assets/achievements/toefl-c1.png" width="1244" height="630" loading="lazy" alt="Отчёт TOEFL iBT от 4 февраля 2026 года: общий балл 5 из 6, 100 из 120, уровень C1">
+            </button>
+            <figcaption>Фрагмент официального отчёта. Нажмите, чтобы увеличить.</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1076,10 +1150,23 @@
       <!-- Новые преподаватели добавляются ещё одной карточкой .person -->
       <div class="people">
         <article class="person reveal">
-          <!-- TODO: фото Ани, 4:5 -->
-          <div class="photo"><span class="photo-placeholder" aria-hidden="true">А<span>Фото скоро</span></span></div>
-          <h3>Аня</h3>
-          <p class="role">Преподаватель</p>
+          <div class="photo">
+            <span class="photo-placeholder" aria-hidden="true">А</span>
+            <img src="assets/teachers/anna.jpg" width="1920" height="1280" loading="lazy" alt="Анна, преподаватель Beyond Words">
+          </div>
+          <div class="person-info">
+            <h3>Анна</h3>
+            <p class="role">Преподаватель</p>
+            <div class="person-metrics">
+              <div><strong>18 лет</strong><span>опыта работы</span></div>
+              <div><strong>5 000+</strong><span>учеников</span></div>
+            </div>
+            <ul class="person-credentials">
+              <li>Магистр лингвистики (СПбГУ)</li>
+              <li>Сертификаты Cambridge DELTA, TKT (модули 1 и 2), CPE</li>
+              <li>Эксперт по подготовке к ЕГЭ</li>
+            </ul>
+          </div>
         </article>
       </div>
     </div>
@@ -1111,8 +1198,7 @@
         </details>
         <details>
           <summary>Можно ли вернуть деньги?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <!-- TODO: условия возврата от заказчика -->
-          <p>Условия возврата описаны в договоре оферты. Если что-то пошло не так, напишите нам, и мы разберёмся.</p>
+          <p>Вы можете отказаться от услуг в порядке, предусмотренном законом. Подробнее о возвратах — в <a href="offer.html#refunds">проекте договора оферты</a>.</p>
         </details>
         <details>
           <summary>Как оплатить?<i class="ph ph-plus" aria-hidden="true"></i></summary>
@@ -1162,8 +1248,9 @@
           </div>
           <label class="check" id="f-consent-wrap">
             <input type="checkbox" id="f-consent" name="consent" required>
-            <span>Соглашаюсь на обработку персональных данных по <a href="#privacy">политике конфиденциальности</a></span>
+            <span>Даю <a href="consent.html#question" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для ответа на мой вопрос.</span>
           </label>
+          <p class="form-preview-note">Как мы работаем с данными, описано в <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</p>
           <p class="form-preview-note">Форма работает в режиме превью. Для проверки можно использовать вымышленные контакты.</p>
           <button class="btn btn-primary" type="submit" disabled>Проверить отправку</button>
           <p id="question-back" hidden><a href="test.html">Вернуться к результату</a></p>
@@ -1179,7 +1266,7 @@
   </section>
 </main>
 
-<dialog class="lightbox" aria-label="Отзыв крупно">
+<dialog class="lightbox" aria-label="Изображение крупно">
   <img src="assets/reviews/review-4.jpg" alt="" hidden>
   <button type="button" aria-label="Закрыть"><i class="ph ph-x" aria-hidden="true"></i></button>
 </dialog>
@@ -1195,6 +1282,7 @@
         <li><a href="#course">Онлайн-курс для начинающих</a></li>
         <li><a href="#groups">Группы для продолжающих</a></li>
         <li><a href="#team">Кто я</a></li>
+        <li><a href="#achievements">Достижения учеников</a></li>
         <li><a href="#clubs">Разговорные клубы</a></li>
         <li><a href="#faq">Вопросы</a></li>
       </ul>
@@ -1204,12 +1292,12 @@
       <!-- TODO: email школы -->
       <a href="mailto:hello@example.com">hello@example.com</a>
     </div>
-    <!-- TODO: реквизиты (ИП/ООО, ИНН) нужны для приёма оплаты -->
     <div class="legal">
       <span>&copy; 2026 Beyond Words</span>
-      <a href="#privacy" id="privacy">Политика конфиденциальности</a>
-      <a href="#offer">Договор оферты</a>
-      <span>ИП Фамилия И. О., ИНН 000000000000</span>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="offer.html">Договор оферты</a>
+      <a href="consent.html">Согласие на обработку данных</a>
+      <span>ИП Савельева Анна Сергеевна · ИНН 470323039836 · ОГРНИП 325470400039288</span>
     </div>
   </div>
 </footer>
@@ -1224,6 +1312,11 @@
       <label for="trial-email">Электронная почта</label>
       <input id="trial-email" name="email" type="email" autocomplete="email" maxlength="254" required autofocus>
     </div>
+    <label class="check">
+      <input type="checkbox" id="trial-consent" name="consent" required>
+      <span>Даю <a href="consent.html#trial" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для получения пробного урока.</span>
+    </label>
+    <p class="form-preview-note"><a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
     <p class="form-preview-note" id="trial-preview">Выдача пробного доступа пока недоступна.</p>
     <button class="btn btn-primary" type="submit" disabled>Получить доступ</button>
   </form>
@@ -1355,6 +1448,7 @@
   const trialButton = document.getElementById('open-trial');
   const trialForm = document.getElementById('trial-form');
   const trialEmail = document.getElementById('trial-email');
+  const trialConsent = document.getElementById('trial-consent');
   const trialSubmit = trialForm.querySelector('button[type=submit]');
   const trialStatus = document.getElementById('trial-status');
   const trialEndpoint = trialForm.dataset.endpoint.trim();
@@ -1372,12 +1466,13 @@
 
     trialSubmit.disabled = true;
     trialEmail.readOnly = true;
+    trialConsent.disabled = true;
     trialStatus.textContent = 'Запрашиваем доступ…';
     try {
       const response = await fetch(trialEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: trialEmail.value.trim() }),
+        body: JSON.stringify({ email: trialEmail.value.trim(), consent: true, consentVersion: '2026-12-01', consentPurpose: 'trial' }),
         signal: AbortSignal.timeout(15000)
       });
       if (!response.ok || (await response.json()).status !== 'sent') throw new Error('Trial email not confirmed');
@@ -1390,6 +1485,7 @@
       trialStatus.textContent = 'Не удалось подтвердить отправку письма. Попробуйте ещё раз.';
     } finally {
       trialEmail.readOnly = false;
+      trialConsent.disabled = false;
       trialSubmit.disabled = trialForm.hidden;
     }
   });
@@ -1415,13 +1511,11 @@
   const noticeDialog = document.getElementById('notice-dialog');
   const pendingMessages = {
     telegram: ['Telegram школы', 'Контакт школы ещё уточняется. Ссылку на Telegram добавим перед запуском сайта.'],
-    email: ['Почта школы', 'Адрес школы ещё уточняется. Здесь появится рабочая почта.'],
-    privacy: ['Политика конфиденциальности', 'Документ готовится. Форма сейчас демонстрационная: данные никуда не отправляются.'],
-    offer: ['Договор оферты', 'Условия обучения и оплаты готовятся к публикации. Онлайн-оплата пока не подключена.']
+    email: ['Почта школы', 'Адрес школы ещё уточняется. Здесь появится рабочая почта.']
   };
   document.querySelectorAll('a').forEach(link => {
     const href = link.getAttribute('href');
-    const key = href === 'https://t.me/' ? 'telegram' : href === 'mailto:hello@example.com' ? 'email' : href === '#privacy' ? 'privacy' : href === '#offer' ? 'offer' : null;
+    const key = href === 'https://t.me/' ? 'telegram' : href === 'mailto:hello@example.com' ? 'email' : null;
     if (!key) return;
     link.classList.add('pending-link');
     link.setAttribute('aria-haspopup', 'dialog');
